@@ -137,6 +137,8 @@ function rich(spans = []) {
 }
 
 async function media(data, name) {
+  // Keep the EC terrace photo and its full-size link redacted across Notion syncs.
+  if (name === '64e77be7ed3e837d88ee01d2cd771d69') return 'MEDIA/ec-terrace.webp';
   if (data.type === 'external') return httpUrl(data.external.url);
   const url = new URL(data.file.url);
   if (url.protocol !== 'https:' || !/(^|\.)(amazonaws\.com|notion\.so|notionusercontent\.com)$/.test(url.hostname)) {
