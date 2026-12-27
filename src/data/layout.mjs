@@ -22,7 +22,7 @@ export function validateLayout(value) {
   const seen = new Set();
   const layout = value.map(({id, width, visible}) => {
     if (!Object.hasOwn(widgets,id) || seen.has(id) ||
-        !['quarter','half','full'].includes(width) || typeof visible !== 'boolean') {
+        !['quarter','third','half','full'].includes(width) || typeof visible !== 'boolean') {
       throw new Error('위젯 설정을 확인해 주세요.');
     }
     seen.add(id);

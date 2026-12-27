@@ -1,7 +1,7 @@
 import { validateLayout, widgets } from '../data/layout.mjs';
 
 type WidgetId = keyof typeof widgets;
-type Layout = {id: WidgetId; width: 'quarter' | 'half' | 'full'; visible: boolean}[];
+type Layout = {id: WidgetId; width: 'quarter' | 'third' | 'half' | 'full'; visible: boolean}[];
 type FileData = {content: string; sha: string};
 type Repository = {default_branch: string; permissions?: {push?: boolean}};
 
@@ -94,6 +94,7 @@ function renderList(focusIndex?: number, focusDirection?: string) {
     size.setAttribute('aria-label', name.textContent + ' 너비');
     size.add(new Option('전체 너비', 'full'));
     size.add(new Option('절반 너비', 'half'));
+    size.add(new Option('1/3 너비', 'third'));
     size.add(new Option('1/4 너비', 'quarter'));
     size.value = widget.width;
     size.disabled = saving;

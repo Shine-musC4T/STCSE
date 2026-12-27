@@ -1,7 +1,7 @@
 [
-  { "id": "welcome", "width": "half", "visible": true },
-  { "id": "school", "width": "quarter", "visible": true },
-  { "id": "council", "width": "quarter", "visible": true },
+  { "id": "welcome", "width": "third", "visible": true },
+  { "id": "school", "width": "third", "visible": true },
+  { "id": "council", "width": "third", "visible": true },
   { "id": "registration", "width": "full", "visible": true },
   { "id": "calendar", "width": "full", "visible": true },
   { "id": "events", "width": "half", "visible": true },

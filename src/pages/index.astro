@@ -23,10 +23,13 @@ const {registration} = guide;
         <a class="button quiet" href={page('guide/#tips')}>선배의 꿀팁<span class="arrow" aria-hidden="true"></span></a>
       </div>
     </div>
-    <picture>
-      <source media="(max-width: 670px)" srcset={photoUrl('boongeobang-mobile.webp')} />
-      <img src={photoUrl('boongeobang.webp')} width="1600" height="1066" alt="서울과학기술대학교 붕어방 산책로와 분수" fetchpriority="high" />
-    </picture>
+    <div class="cover-scene">
+      <picture>
+        <source media="(max-width: 670px)" srcset={photoUrl('boongeobang-mobile.webp')} />
+        <img src={photoUrl('boongeobang.webp')} width="1600" height="1066" alt="서울과학기술대학교 붕어방 산책로와 분수" fetchpriority="high" />
+      </picture>
+      <canvas aria-hidden="true" width="620" height="280"></canvas>
+    </div>
   </section>
   <Topics home calendar={widgets.some(widget => widget.id === 'calendar')} />
   <div class="home-grid">
@@ -59,3 +62,6 @@ const {registration} = guide;
     ))}
   </div>
 </Site>
+<script>
+  import '../scripts/fountains';
+</script>
