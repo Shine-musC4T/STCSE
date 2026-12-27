@@ -1,13 +1,16 @@
 import fallback from './fallback.json';
 import archive from './archive.json';
+import savedMenu from './menu.json';
+import {menuSource} from '../../scripts/student-menu.mjs';
 import sanitize from 'sanitize-html';
 
-type Guide = typeof fallback;
+type Guide = typeof fallback & { menu?: typeof savedMenu };
 type Archive = typeof archive;
 export type Article = Archive['items'][number];
 const snapshots = import.meta.glob<{default: Guide}>('./notion.generated.json', {eager: true});
 const collections = import.meta.glob<{default: Archive}>('./archive.generated.json', {eager: true});
-export const guide = snapshots['./notion.generated.json']?.default ?? fallback;
+export const guide: Guide = snapshots['./notion.generated.json']?.default ?? fallback;
+export const studentMenu = guide.menu ?? savedMenu;
 export const {items, dates} = collections['./archive.generated.json']?.default ?? archive;
 export const registrationUrl = 'https://for-s.seoultech.ac.kr/view/login.jsp';
 export const academicCalendar = 'https://www.seoultech.ac.kr/life/sch/common/?typ=3';
@@ -15,6 +18,8 @@ export const academicNotices = 'https://www.seoultech.ac.kr/service/info/matters
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const page = (path = '') => `${base}/${path}`;
 export const articleUrl = (slug: string) => page(slug === 'registration' ? 'registration/' : 'guide/' + slug + '/');
+export const menuUrl = articleUrl('meals') + 'menu/';
+const menuPageId = new URL(menuSource).pathname.slice(1);
 
 const site = new URL(import.meta.env.SITE || 'http://localhost');
 
@@ -48,6 +53,10 @@ export function renderArticle(article: Article) {
       a(tagName, attrs) {
         delete attrs.target;
         delete attrs.rel;
+        // Notion rewrites the public food board's URL to app.notion.com when synced.
+        if (article.slug === 'meals' && attrs.href?.includes(menuPageId)) {
+          attrs.href = menuUrl;
+        }
         if (attrs.href) Object.assign(attrs, linkProps(attrs.href));
         return {tagName, attribs: attrs};
       },

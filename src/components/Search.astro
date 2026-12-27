@@ -1,10 +1,11 @@
 ---
-import {articleUrl, items, guide, linkProps} from '../data/guide';
+import {articleUrl, items, guide, linkProps, menuUrl} from '../data/guide';
 import {groups} from '../data/layout.mjs';
 const entries = [
   ...items.map(({title, slug, group}) => ({
     title, href: articleUrl(slug), category: groups[group as keyof typeof groups],
   })),
+  {title: '학식 메뉴판', href: menuUrl, category: '학생회관 · 1학 / 2학'},
   ...[guide.school, guide.council].flatMap(group => group.links.filter(link => link.url).map(link => ({
     title: link.label, href: link.url, category: group.title,
   })))

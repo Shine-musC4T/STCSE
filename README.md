@@ -46,6 +46,8 @@ ASTRO_TELEMETRY_DISABLED=1 npm run dev
 
 ## 자료와 관리 범위
 
+- [학생회관 공개 메뉴판](https://fern-magic-bde.notion.site/21e45244ac0a80fdb02ad064ce75d674)은 가이드북과 별개예요. `npm run sync:notion`에서 공개 주소만 Jina Reader로 읽고 1학(ST:Table)과 2학(ST:Dining)의 매장별 메뉴 수를 검증해요. 시간 초과나 형식 변경으로 실패하면 `src/data/menu.json`의 저장본과 해당 확인 날짜를 표시해요. 파서 테스트는 `node --test scripts/student-menu.test.mjs`로 실행해요.
+
 - 저장소에는 노션에서 가져온 초기 자료를 담았어요. `src/data/archive.json`에 글과 일정을 보관하고 `public/guide/`에 본문 이미지를 보관해요. 연동 후에는 빌드할 때 노션에서 원문과 첨부를 다시 가져와요. 재배포 전까지 공개되는 이전 자료는 저장소에도 남아요.
 - 노션 버튼의 목적지는 API가 제공하지 않아 저장소의 주소를 사용해요. [학생회 홈페이지](https://www.stcse-student.com/) 등 기존 버튼의 주소는 `src/data/fallback.json`에서 관리해요. 노션에서 직접 주소를 관리하려면 해당 영역 전체를 텍스트 링크나 북마크로 작성해 주세요. 중앙동아리는 [학교 공식 안내](https://www.seoultech.ac.kr/life/student/organ/club)로 연결해요.
 - 달력과 전체 일정은 노션에서 2027년에 시작하는 일정만 표시해요. 1월부터 12월까지 모두 선택할 수 있고, 2027년에는 한국 시간 기준 이번 달, 그 외에는 신입생 수강신청이 있는 2월을 먼저 보여줘요. 중요 일정은 `Calendar.astro`에서 제목으로 선별해요.

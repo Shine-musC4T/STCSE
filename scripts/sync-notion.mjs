@@ -1,5 +1,6 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { fillCallouts } from './callouts.mjs';
+import { readStudentMenu } from './student-menu.mjs';
 
 const fallback = JSON.parse(await readFile(new URL('../src/data/fallback.json', import.meta.url), 'utf8'));
 const destination = new URL('../src/data/notion.generated.json', import.meta.url);
@@ -276,8 +277,9 @@ async function sync() {
   const [welcome, school, council] = panels;
   const body = flatten(welcome.children).map(text).filter(s=>s && tidyTitle(s)!=='인사말').join('\n\n');
   if (!body) throw new Error('인사말이 비어 있어요.');
-  const archive = await readArchive();
+  const [archive, menu] = await Promise.all([readArchive(), readStudentMenu()]);
   const output = {
+    menu,
     welcome: {title:pageTitle(homePage)||fallback.welcome.title,body},
     credit: homeCredit(top),
     registration: {...fallback.registration},

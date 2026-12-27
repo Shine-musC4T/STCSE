@@ -1,7 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import OutlineList from './OutlineList.astro';
-import {renderArticle, items, page, articleUrl, guide, linkProps, registrationUrl, academicCalendar, academicNotices} from '../data/guide';
+import {renderArticle, items, page, articleUrl, guide, linkProps, menuUrl, registrationUrl, academicCalendar, academicNotices} from '../data/guide';
 import type {Article} from '../data/guide';
 import {groups, sectionNames} from '../data/layout.mjs';
 
@@ -24,6 +24,10 @@ const related = siblings.filter(item=>item.slug !== article.slug);
       <span aria-current="page">{article.title}</span>
     </nav>
     <h1>{article.title}</h1>
+    {article.slug === 'meals' && <nav class="actions hall-links" aria-label="학생회관별 메뉴판">
+      <a class="button" href={menuUrl+'#table'}>1학 메뉴판<span class="arrow" aria-hidden="true"></span></a>
+      <a class="button" href={menuUrl+'#dining'}>2학 메뉴판<span class="arrow" aria-hidden="true"></span></a>
+    </nav>}
     {!registration && article.slug !== 'council' && <p class="edition">{updatedFor2027 ? '2027 신입생 가이드북' : '2026 가이드북 수록 자료'}</p>}
     {registration && <div class="actions">
       <a class="button primary" {...linkProps(registrationUrl)}>수강신청 시스템<span class="arrow external" aria-hidden="true"></span></a>
@@ -55,6 +59,11 @@ const related = siblings.filter(item=>item.slug !== article.slug);
     </div>
   </div>
 </Site>
+<style>
+  .hall-links { gap:10px; }
+  .hall-links a { background:var(--accent); color:white; padding-inline:clamp(12px,4vw,20px); gap:12px; }
+  .hall-links a:hover { background:var(--pressed); }
+</style>
 <script>
   // Keep the selected article visible in the mobile strip without scrolling the page.
   const list = document.querySelector<HTMLElement>('.siblings ul');

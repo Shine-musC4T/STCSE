@@ -1,0 +1,142 @@
+---
+import Site from '../../../layouts/Site.astro';
+import {articleUrl, page, linkProps, studentMenu} from '../../../data/guide';
+import {menuSource} from '../../../../scripts/student-menu.mjs';
+
+const halls = [
+  {id:'table', short:'1학', name:'ST:Table', building:'제1학생회관 · 37번 건물 1층', shops:studentMenu.table},
+  {id:'dining', short:'2학', name:'ST:Dining', building:'제2학생회관 · 52번 건물 1층', shops:studentMenu.dining},
+];
+const won = new Intl.NumberFormat('ko-KR');
+---
+<Site title="학식 메뉴판" active="life">
+  <header class="page-intro">
+    <nav class="breadcrumbs" aria-label="현재 위치">
+      <a href={page('guide/')}>전체 가이드</a>
+      <a href={page('guide/#life')}>대학 생활</a>
+      <a href={articleUrl('meals')}>학식 & 천원의 학식</a>
+      <span aria-current="page">메뉴판</span>
+    </nav>
+    <div class="title-row">
+      <h1>학식 메뉴판</h1>
+      <a class="source" {...linkProps(menuSource)}>원본 메뉴판 <span class="arrow external" aria-hidden="true"></span></a>
+    </div>
+  </header>
+  <section class="menu-book" aria-label="학생회관별 메뉴와 가격">
+    <span id="table" hidden></span><span id="dining" hidden></span>
+    <nav class="halls" aria-label="학생회관 선택">
+      {halls.map(hall => <a href={'#'+hall.id}>
+        <strong>{hall.short}</strong> {hall.name}
+      </a>)}
+    </nav>
+    <div class="tools" hidden>
+      <label><span class="loupe" aria-hidden="true"></span>
+        <input type="search" placeholder="메뉴나 매장 검색" aria-label="메뉴나 매장 검색" autocomplete="off" />
+      </label>
+      <span role="status"></span>
+    </div>
+    {halls.map(hall => (
+      <section class="hall" data-hall={hall.id} aria-label={hall.building}>
+        <h2>{hall.building}</h2>
+        <div class="stores">
+          {hall.shops.map(shop => (
+            <section class="store">
+              <h3>{shop.name}</h3>
+              <ul>
+                {shop.dishes.map(dish => (
+                  <li><span>{dish.name}</span><b>{won.format(dish.price)}원</b></li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="no-results" hidden>일치하는 메뉴가 없어요. <button type="button">검색 지우기</button></p>
+    <footer>
+      <p><time datetime={studentMenu.checked}>{studentMenu.checked.replaceAll('-', '. ')}</time> 확인 · 메뉴와 가격은 매장 사정에 따라 달라질 수 있어요.</p>
+      <a href={articleUrl('meals')}>학식 안내로 돌아가기 <span class="arrow" aria-hidden="true"></span></a>
+    </footer>
+  </section>
+</Site>
+
+<script>
+  const book = document.querySelector<HTMLElement>('.menu-book')!;
+  const input = book.querySelector('input')!;
+  const status = book.querySelector<HTMLElement>('[role="status"]')!;
+  const empty = book.querySelector<HTMLElement>('.no-results')!;
+  const normalize = (s:string) => s.toLowerCase().replace(/\s/g,'');
+  function showMenu() {
+    const id = location.hash === '#dining' ? 'dining' : 'table';
+    for (const link of book.querySelectorAll<HTMLAnchorElement>('.halls a')) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    const query = normalize(input.value);
+    let count = 0;
+    for (const shop of book.querySelectorAll<HTMLElement>('[data-hall="'+id+'"] .store')) {
+      const match = normalize(shop.querySelector('h3')!.textContent!).includes(query);
+      const before = count;
+      for (const row of shop.querySelectorAll('li')) {
+        row.hidden = !match && !normalize(row.querySelector('span')!.textContent!).includes(query);
+        if (!row.hidden) count++;
+      }
+      shop.hidden = count === before;
+    }
+    status.textContent = (query ? '검색 결과 ' : '전체 ') + count + '개';
+    empty.hidden = count !== 0;
+  }
+  empty.querySelector('button')!.addEventListener('click', () => {
+    input.value = '';
+    showMenu();
+    input.focus();
+  });
+  input.addEventListener('input',showMenu);
+  window.addEventListener('hashchange',showMenu);
+  window.addEventListener('pageshow',showMenu);
+  showMenu();
+  book.querySelector<HTMLElement>('.tools')!.hidden = false;
+</script>
+
+<style>
+  .page-intro, .menu-book { max-width: 1040px; margin: 0 auto; }
+  .title-row, .tools, footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  .title-row { margin-top:18px; }
+  .title-row h1 { margin:0; }
+  .source, footer a { display:inline-flex; gap:9px; align-items:center; font-weight:630; font-size:.95rem; }
+  .source:hover, footer a:hover, .no-results button { color:var(--accent); text-decoration:underline; }
+  .halls { display:grid; grid-template-columns:1fr 1fr; border-radius:16px; background:var(--wash); padding:5px; gap:5px; }
+  .halls a { display:flex; align-items:center; justify-content:center; gap:9px; padding:14px 0; color:var(--subtle); border-radius:12px; }
+  .halls strong { font-size:1.2rem; font-weight:780; }
+  .halls a:hover { background:var(--tint); color:var(--pressed); }
+  .menu-book:not(:has(#dining:target)) a[href="#table"],
+  .menu-book:has(#dining:target) a[href="#dining"] { background:var(--accent); color:white; }
+  .menu-book:not(:has(#dining:target)) [data-hall="dining"],
+  .menu-book:has(#dining:target) [data-hall="table"] { display:none; }
+  .tools { margin:24px 0 0; float:right; color:var(--subtle); font-size:.92rem; flex-direction:row-reverse; }
+  .tools label { display:flex; align-items:center; gap:10px; padding-inline:14px; background:white; border:1px solid var(--line); border-radius:12px; }
+  .tools label:focus-within { outline:2px solid var(--accent); }
+  input { border:none; outline:none; padding:0; width:190px; height:44px; color:var(--ink); font-size:1rem; }
+  .loupe { width:15px; height:15px; }
+  .hall h2 { padding:24px 0; line-height:46px; font-size:1.15rem; }
+  .stores { clear:both; columns:2; column-gap:var(--gap); }
+  .store { break-inside:avoid; padding-bottom:32px; }
+  .store h3 { padding:14px 0 11px; font-size:1.3rem; border-top:2px solid var(--ink); }
+  .store ul { list-style:none; padding:0; }
+  .store li { display:flex; align-items:baseline; justify-content:space-between; gap:18px; border-bottom:1px solid var(--line); padding:10px 0; }
+  .store li b { flex:none; font-weight:660; font-variant-numeric:tabular-nums; }
+  .no-results { text-align:center; padding:54px 0 90px; color:var(--subtle); }
+  footer { border-top:1px solid var(--line); margin-top:18px; padding-top:24px; font-size:.91rem; color:var(--subtle); }
+  footer a { color:var(--ink); }
+  @media(max-width:800px) {
+    .stores { columns:1; }
+    .tools { float:none; flex-wrap:nowrap; flex-direction:row; margin-top:18px; }
+    .tools label { flex:1; min-width:0; }
+    input { min-width:0; width:100%; }
+    .hall h2 { padding:20px 0 16px; line-height:1.5; font-size:1rem; }
+    .store li { font-size:.96rem; }
+    .halls a, .source { font-size:.88rem; }
+    .halls a { gap:6px; padding:11px 0; }
+    .halls strong { font-size:1.05rem; }
+  }
+</style>
