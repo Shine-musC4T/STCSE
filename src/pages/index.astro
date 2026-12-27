@@ -10,6 +10,9 @@ import layout from '../data/layout.json';
 import {groups,validateLayout} from '../data/layout.mjs';
 
 const widgets = validateLayout(layout).filter(widget => widget.visible);
+const introRow = ['welcome', 'school', 'council'].every((id, i) =>
+  widgets[i]?.id === id && widgets[i].width === 'third'
+);
 const {title,body} = guide.welcome;
 const {registration} = guide;
 ---
@@ -33,7 +36,7 @@ const {registration} = guide;
     <small class="cover-credit">@STCSE_복지부</small>
   </section>
   <Topics home calendar={widgets.some(widget => widget.id === 'calendar')} />
-  <div class="home-grid">
+  <div class:list={['home-grid', {'intro-row': introRow}]}>
     {widgets.map(({id, width}) => (
       <div class:list={['widget', width]}>
         {id === 'welcome' && <section class="greeting">

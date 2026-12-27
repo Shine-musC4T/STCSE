@@ -85,6 +85,12 @@ body:has(dialog[open]) { overflow: hidden; }
 .greeting p + p { margin-top: 15px; }
 .greeting strong { color: var(--accent); font-weight: 720; }
 .greeting p:last-child:not(:first-of-type) { font-size: .91rem; color: var(--subtle); }
+@media (min-width: 941px) {
+  /* Balance the short greeting against the full-width links only in the original three-column row. */
+  .intro-row { --school-offset: clamp(0px, 40% - 6rem, 3rem); }
+  .intro-row .school { position: relative; right: var(--school-offset); }
+  .intro-row .greeting { padding-right: max(0px, var(--school-offset) + 1.5rem - var(--gap)); }
+}
 .link-list, .tiles, .history ul, .admin-list { list-style: none; padding: 0; }
 .link-list a, .pending, .tile { min-height: 46px; font-size: 1rem; font-weight: 555; padding-block: 10px; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
 .link-list li, .tiles li { border-bottom: 1px solid var(--line); }
