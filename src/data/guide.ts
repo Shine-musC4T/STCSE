@@ -28,9 +28,13 @@ export function linkProps(href: string): Record<string, string> {
   return {href};
 }
 
+export type OutlineItem = { id: string; text: string; children: OutlineItem[] };
+
 export function renderArticle(article: Article) {
   const source = article.html.replaceAll('SYNCED/',page('synced/')).replaceAll('MEDIA/',page('guide/')).replaceAll('HOME#',page('#'));
-  const headings: {text:string; id:string}[] = [];
+  const headings: OutlineItem[] = [];
+  const parents: {level: number; chapter: number; item: OutlineItem}[] = [];
+  let headingCount = 0;
   const html = sanitize(source, {
     allowedTags: [...sanitize.defaults.allowedTags,'img','details','summary','s','u'],
     allowedAttributes: {
@@ -53,10 +57,21 @@ export function renderArticle(article: Article) {
     body = body.replace(/(^|>)([^<]+)/gu, (_: string, prefix: string, text: string) =>
       prefix + text.replace(/\p{Extended_Pictographic}[\uFE0F\u200D\p{Emoji_Modifier}]*/gu, '')
     );
-    const id = 'section-' + (headings.length + 1);
-    headings.push({id,text:body.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').trim()});
-    const tag = 'h' + (Number(level) + 1);
+    const id = 'section-' + (++headingCount);
+    const text = body.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').trim();
+    const rank = Number(level);
+    while (parents.length && parents.at(-1)!.level >= rank) parents.pop();
+    // Some consecutive chapters (e.g. study spaces 1. and 2.) use different Notion heading sizes.
+    const chapter = Number(text.match(/^(\d{1,2})\.\s/)?.[1]);
+    if (Number.isFinite(chapter)) {
+      const previous = parents.findLastIndex(parent => parent.chapter === chapter - 1);
+      if (previous >= 0) parents.length = previous;
+    }
+    const item: OutlineItem = {id, text, children: []};
+    (parents.at(-1)?.item.children ?? headings).push(item);
+    parents.push({level: rank, chapter, item});
+    const tag = 'h' + (rank + 1);
     return `<${tag} id="${id}"${attrs}>${body}</${tag}>`;
   });
-  return {html,headings};
+  return {html, headings, headingCount};
 }

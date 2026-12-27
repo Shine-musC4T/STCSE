@@ -1,12 +1,13 @@
 ---
 import Site from '../layouts/Site.astro';
+import OutlineList from './OutlineList.astro';
 import {renderArticle, items, page, articleUrl, guide, linkProps, registrationUrl, academicCalendar, academicNotices} from '../data/guide';
 import type {Article} from '../data/guide';
 import {groups, sectionNames} from '../data/layout.mjs';
 
 interface Props { article: Article }
 const {article} = Astro.props;
-const {html,headings} = renderArticle(article);
+const {html, headings, headingCount} = renderArticle(article);
 const registration = article.slug === 'registration';
 const group = article.group as keyof typeof groups;
 const section = sectionNames[group];
@@ -31,8 +32,8 @@ const related = siblings.filter(item=>item.slug !== article.slug);
     <aside class="guide-aside">
       {registration && <div class="guide-date"><span>{guide.registration.scheduleNote}</span><strong>{guide.registration.schedule}</strong><a {...linkProps(academicCalendar)}>대학 학사일정 ↗</a></div>}
       {headings.length > 0 && <details class="outline">
-        <summary>이 글의 목차 <small>{headings.length}개 항목</small></summary>
-        <nav aria-label="이 글의 목차">{headings.map(({id,text}) => <a href={'#'+id}>{text}</a>)}</nav>
+        <summary>이 글의 목차 <small>{headingCount}개 항목</small></summary>
+        <nav aria-label="이 글의 목차"><OutlineList items={headings} /></nav>
       </details>}
       <nav class="siblings" aria-label={section+' 글 목록'}>
         <h2>{section}</h2>

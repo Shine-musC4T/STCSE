@@ -1,0 +1,13 @@
+---
+import type {OutlineItem} from '../data/guide';
+interface Props { items: OutlineItem[] }
+const {items} = Astro.props;
+---
+<ul>
+  {items.map(({id, text, children}) => (
+    <li>
+      <a href={'#' + id}>{text}</a>
+      {children.length > 0 && <Astro.self items={children} />}
+    </li>
+  ))}
+</ul>

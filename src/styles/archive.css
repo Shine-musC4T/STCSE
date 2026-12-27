@@ -71,8 +71,12 @@
 .outline { border-top: 2px solid var(--ink); }
 .outline summary { font-weight: 710; padding: 15px 0; }
 .outline summary small { font-weight: 500; color: var(--subtle); margin-left: 5px; }
-.outline a { font-size: .96rem; color: var(--subtle); display: block; padding: 8px 0; }
-.outline a:hover { color: var(--accent); text-decoration: underline; }
+.outline ul { list-style: none; padding: 0; }
+.outline ul ul { padding-inline-start: 1rem; }
+.outline a { font-size: .96rem; color: var(--subtle); display: block; padding: 6px 0; text-wrap: pretty; }
+.outline nav > ul > li > a { color: var(--ink); font-weight: 650; }
+.outline li:has(> ul) > a { font-weight: 620; }
+.outline nav a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; }
 .outline nav { padding-bottom:12px; }
 .siblings { border-top:2px solid var(--ink); }
 .outline + .siblings { border-top:1px solid var(--line); }
