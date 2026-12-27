@@ -54,12 +54,13 @@ ASTRO_TELEMETRY_DISABLED=1 npm run dev
 
 서울과학기술대학교 컴퓨터공학과 제43대 학생회 SLASH의 제공 로고를 바탕으로 벡터 로고와 커서 모양 파비콘을 제작했어요. 대표 색상은 `#4159F6`이에요. 노션 원문에 있는 역대 학생회 명칭과 당시 안내 자료는 그대로 유지해요.
 
-표지와 네 개 주제에는 [Unsplash License](https://unsplash.com/license)로 제공된 사진을 사용해요. 주제를 소개하는 사진으로, 서울과기대 캠퍼스나 실제 학과 행사를 촬영한 기록 사진으로 표기하지 않아요.
+표지와 주제별 사진은 서울과기대의 실제 풍경과 활동을 담고 있어요. 원문을 확인할 수 있도록 출처를 정리했어요.
 
-| 사용 위치 | 사진과 작가 |
-| --- | --- |
-| 홈 표지 | [돌로미티 초원 · Karsten Winegeart](https://unsplash.com/photos/wooden-huts-in-dolomites-meadow-kqwRj8HLTes) |
-| 학생회 행사 | [공연장 · Marcel Strauß](https://unsplash.com/photos/crowd-enjoying-a-concert-with-blue-stage-lights-ubwn8GI9-2o) |
-| 대학 생활 | [등굣길 · Brelyn Bashrum](https://unsplash.com/photos/students-walk-among-trees-on-a-sunny-day-PWPyzFFv5LM) |
-| 꿀팁 게시판 | [창가 책상 · Todd Jiang](https://unsplash.com/photos/a-cup-of-coffee-on-a-desk-by-the-window-3rWku5vMyNw) |
-| 과동아리 | [노트북으로 함께 작업하는 모습 · Compagnons](https://unsplash.com/photos/people-working-on-laptops-at-a-table-Uywp-JHgVP4) |
+| 사용 위치 | 사진 | 출처 |
+| --- | --- | --- |
+| 홈 표지 | 붕어방 산책로와 분수 | [동아일보](https://v.daum.net/v/P7MOW0mjTN) |
+| 학생회 행사 | 2024 어의대동제 ‘항해’ | [서울과기대 총동문회](https://www.seoultech.or.kr/group-1/haengsahwaldong/discussion/389a9804-f2de-498d-8646-44f4c6114cc5) |
+| 대학 생활 · 홈 | 가을의 붕어방 | [서울과기대 제공 · Korea JoongAng Daily](https://www.koreajoongangdaily.com/korea/meet-the-president-seoultech-makes-the-korean-university-experience-affordable-and-approachable/11127685) |
+| 대학 생활 · 전체 가이드 | 글로벌 라운지 | [The SeoulTech · K-campus](https://kcampus.kr/real-life-reviews/seoultech-101--benefits-you-don-t-see-online-9607) |
+| 꿀팁 게시판 | 제1학생회관 카페 | [SUNe.lab · ST:table](https://www.sunelab.com/projects/서울과기대-학생식당) |
+| 과동아리 | 미래관 테라스 간식파티 | [컴퓨터공학과 동아리 EC 소개](https://shine-musc4t.github.io/STCSE/guide/ec/) |
