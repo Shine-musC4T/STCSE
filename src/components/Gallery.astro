@@ -1,6 +1,7 @@
 ---
 import {groups} from '../data/layout.mjs';
-import {articleUrl, items, page} from '../data/guide';
+import {articleUrl, items} from '../data/guide';
+import {photoUrl} from '../data/photo';
 interface Props {group: keyof typeof groups; onIndex?:boolean}
 const {group} = Astro.props;
 const photo = group === 'life' && Astro.props.onIndex ? 'lounge' : group;
@@ -14,7 +15,7 @@ const descriptions = {
 const articles = items.filter(item => item.group === group);
 ---
 <section class:list={['gallery',group]} id={Astro.props.onIndex?undefined:group}>
-  <img class="chapter-art" src={page('chapters/'+photo+'.webp')} alt={descriptions[photo]} loading="lazy" />
+  <img class="chapter-art" src={photoUrl('chapters/'+photo+'.webp')} alt={descriptions[photo]} loading="lazy" />
   <h2>{groups[group]} <small>{articles.length}편</small></h2>
   {articles.length ? (
     <ul class="tiles">

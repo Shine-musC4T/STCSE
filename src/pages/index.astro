@@ -5,6 +5,7 @@ import LinkCard from '../components/LinkCard.astro';
 import Calendar from '../components/Calendar.astro';
 import Gallery from '../components/Gallery.astro';
 import {guide, page} from '../data/guide';
+import {photoUrl} from '../data/photo';
 import layout from '../data/layout.json';
 import {groups,validateLayout} from '../data/layout.mjs';
 
@@ -23,8 +24,8 @@ const {registration} = guide;
       </div>
     </div>
     <picture>
-      <source media="(max-width: 670px)" srcset={page('boongeobang-mobile.webp')} />
-      <img src={page('boongeobang.webp')} width="1600" height="1066" alt="서울과학기술대학교 붕어방 산책로와 분수" fetchpriority="high" />
+      <source media="(max-width: 670px)" srcset={photoUrl('boongeobang-mobile.webp')} />
+      <img src={photoUrl('boongeobang.webp')} width="1600" height="1066" alt="서울과학기술대학교 붕어방 산책로와 분수" fetchpriority="high" />
     </picture>
   </section>
   <Topics home calendar={widgets.some(widget => widget.id === 'calendar')} />
