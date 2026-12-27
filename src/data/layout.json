@@ -1,16 +1,16 @@
 [
   {
+    "id": "council",
+    "width": "third",
+    "visible": true
+  },
+  {
     "id": "welcome",
     "width": "third",
     "visible": true
   },
   {
     "id": "school",
-    "width": "third",
-    "visible": true
-  },
-  {
-    "id": "council",
     "width": "third",
     "visible": true
   },
