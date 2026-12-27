@@ -61,7 +61,9 @@ ASTRO_TELEMETRY_DISABLED=1 npm run dev
 | 사용 위치 | 사진 | 출처 |
 | --- | --- | --- |
 | 홈 표지 | 붕어방 산책로와 분수 | [동아일보](https://v.daum.net/v/P7MOW0mjTN) |
-| 학생회 행사 | 2024 어의대동제 ‘항해’ | [서울과기대 총동문회](https://www.seoultech.or.kr/group-1/haengsahwaldong/discussion/389a9804-f2de-498d-8646-44f4c6114cc5) |
+| 학생회 행사·대동제 | 2026 어의대동제 FLIGHT 무대와 부스 | [서울과기대 홍보실](https://www.seoultech.ac.kr/intro/infobox/picture?bidx=895648&bnum=3464&do=commonview) |
+| 대동제 | 2026년 초청 가수 7팀의 카드뉴스 | [제42대 총학생회](https://gwack2.seoultech.ac.kr/news/notice?bidx=894762&bnum=57103&do=view) |
+| 학식 | 2026년 2학기 천원의 아침밥 교환권 이용 안내 | [서울과기대 학생지원과](https://seoultech.ac.kr/service/info/notice?bidx=894346&bnum=4691&do=commonview) |
 | 대학 생활 · 홈 | 가을의 붕어방 | [서울과기대 제공 · Korea JoongAng Daily](https://www.koreajoongangdaily.com/korea/meet-the-president-seoultech-makes-the-korean-university-experience-affordable-and-approachable/11127685) |
 | 대학 생활 · 전체 가이드 | 글로벌 라운지 | [The SeoulTech · K-campus](https://kcampus.kr/real-life-reviews/seoultech-101--benefits-you-don-t-see-online-9607) |
 | 꿀팁 게시판 | 제1학생회관 카페 | [SUNe.lab · ST:table](https://www.sunelab.com/projects/서울과기대-학생식당) |

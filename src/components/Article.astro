@@ -9,6 +9,8 @@ interface Props { article: Article }
 const {article} = Astro.props;
 const {html, headings, headingCount} = renderArticle(article);
 const registration = article.slug === 'registration';
+// The edition identifies the guide, while past events and notices keep their actual dates.
+const updatedFor2027 = ['orientation', 'party', 'mt', 'festival', 'cse-night', 'classrooms', 'meals', 'information', 'cafes'].includes(article.slug);
 const group = article.group as keyof typeof groups;
 const section = sectionNames[group];
 const siblings = items.filter(item=>item.group === group);
@@ -22,7 +24,7 @@ const related = siblings.filter(item=>item.slug !== article.slug);
       <span aria-current="page">{article.title}</span>
     </nav>
     <h1>{article.title}</h1>
-    {!registration && article.slug !== 'council' && <p class="edition">2026 가이드북 수록 자료</p>}
+    {!registration && article.slug !== 'council' && <p class="edition">{updatedFor2027 ? '2027 신입생 가이드북' : '2026 가이드북 수록 자료'}</p>}
     {registration && <div class="actions">
       <a class="button primary" {...linkProps(registrationUrl)}>수강신청 시스템<span class="arrow external" aria-hidden="true"></span></a>
       <a class="button quiet" {...linkProps(academicNotices)}>최신 학사공지<span class="arrow external" aria-hidden="true"></span></a>

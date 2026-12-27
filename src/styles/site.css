@@ -243,7 +243,7 @@ body {
 .filters a { min-height:44px; border-radius:10px; scroll-margin-top:320px; }
 .filters a[aria-current=true] { color:white; background:var(--accent); }
 .chapter-art { width:100%; display:block; aspect-ratio:2.3; object-fit:cover; border-radius:16px; margin-bottom:24px; background:var(--wash); }
-.events .chapter-art { object-position:50% 59%; }
+.events .chapter-art { object-position:50% 33%; }
 .tips .chapter-art { object-position:50% 75%; }
 .clubs .chapter-art { object-position:50% 54%; }
 .gallery h2 { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; }
