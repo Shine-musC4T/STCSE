@@ -1,12 +1,27 @@
-<div class="compass-art" aria-hidden="true">
-  <div class="dial">
-    <div class="dial-ring"></div>
-    <div class="dial-marks"></div>
-    <div class="dial-axis"></div>
-    <span class="direction north">N</span><span class="direction east">E</span>
-    <span class="direction south">S</span><span class="direction west">W</span>
-    <div class="needle"><span></span></div>
-    <i class="pivot"></i>
-  </div>
-  <span class="dial-flare flare-one">✦</span><span class="dial-flare flare-two">✧</span>
-</div>
+<span class="compass" aria-hidden="true"><span></span></span>
+<style>
+  .compass {
+    display: inline-grid;
+    place-items: center;
+    width: 1.38em;
+    aspect-ratio: 1;
+    border: .11em solid var(--red);
+    border-radius: 50%;
+    transform: rotate(41deg);
+  }
+  .compass span {
+    display: block;
+    height: 143%;
+    width: 54%;
+    background: var(--red);
+    clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
+    position: relative;
+  }
+  .compass span::after {
+    content: "";
+    position: absolute;
+    inset: 50% 26% 20%;
+    background: white;
+    clip-path: polygon(0 0,100% 0,50% 100%);
+  }
+</style>

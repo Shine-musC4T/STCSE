@@ -4,12 +4,12 @@ interface Props { group: 'school' | 'council' }
 const {group} = Astro.props;
 const {title, links} = guide[group];
 ---
-<section class:list={['link-card', group]} id={group} aria-labelledby={group + '-title'}>
-  <div class="link-head">
-    <span class="link-icon" aria-hidden="true">{group === 'school' ? '⌂' : '✦'}</span>
-    <h2 id={group + '-title'}>{title}</h2>
-  </div>
-  <ul class="link-list">
-    {links.map(({label, url}) => <li>{url ? <a href={url}>{label}<span aria-hidden="true">↗</span></a> : <div class="pending">{label}<small>도메인 확정 후 업데이트 예정</small></div>}</li>)}
-  </ul>
+<section class:list={['directory',group]} id={group} aria-labelledby={group + '-title'}>
+  <h2 id={group + '-title'}>{title}</h2>
+  {links.length ? <ul class="link-list">
+    {links.map(({label, url}) => <li>
+      {url ? <a href={url}>{label}<span class="arrow external" aria-hidden="true"></span></a>
+        : <div class="pending">{label}<small>도메인 확정 후 업데이트 예정</small></div>}
+    </li>)}
+  </ul> : <p class="empty">등록된 링크가 없어요.</p>}
 </section>

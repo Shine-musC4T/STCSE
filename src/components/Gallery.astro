@@ -1,22 +1,19 @@
 ---
 import {groups} from '../data/layout.mjs';
-import {articleUrl, items, page} from '../data/guide';
+import {articleUrl, items} from '../data/guide';
 interface Props {group: keyof typeof groups}
 const {group} = Astro.props;
+const articles = items.filter(item => item.group === group);
 ---
 <section class:list={['gallery',group]} id={group}>
   <h2>{groups[group]}</h2>
-  <div class="tiles">
-    {items.filter(item => item.group === group).map(item => {
-      const local = item.html.match(/src="((?:MEDIA|SYNCED)\/[\w-]+.webp)"/)?.[1];
-      const source = item.cover?.startsWith('https://app.notion.com/') ? local : item.cover || local;
-      const cover = source?.startsWith('https://') ? source : source && page(source.replace('MEDIA/', 'guide/').replace('SYNCED/', 'synced/'));
-      return <a class="tile" href={articleUrl(item.slug)}>
-        <div class="tile-cover" aria-hidden="true">
-          {cover ? <img loading="lazy" src={cover} alt="" /> : <span>{item.icon}</span>}
-        </div>
-        <span class="tile-label">{item.title}<span aria-hidden="true">↗</span></span>
-      </a>
-    })}
-  </div>
+  {articles.length ? (
+    <ul class="tiles">
+      {articles.map(item => <li>
+        <a class="tile" href={articleUrl(item.slug)}>
+          {item.title}<span class="arrow" aria-hidden="true"></span>
+        </a>
+      </li>)}
+    </ul>
+  ) : <p class="empty">등록된 글이 없어요.</p>}
 </section>

@@ -2,11 +2,22 @@
 import {dates} from '../data/guide';
 const months = [...new Set(dates.map(d=>d.start.slice(0,7)))].sort();
 const defaultMonth = months.find(m=>m==='2026-02') ?? months.at(-1);
-const important = ['e6e77be7','2ca77be7','2f177be7','d4977be7','6e977be7','5ce77be7','90877be7'];
-const featured = important.map(prefix=>dates.find(d=>d.id.startsWith(prefix))).filter(Boolean);
+// Match the spring guide's seven featured events by full Notion ID.
+// Different semesters can share both event names and ID prefixes.
+const important = [
+  'e6e77be7ed3e836fbe4081053ce1fb06',
+  '68077be7ed3e83d4955001f9833b905a',
+  '2f177be7ed3e83d5b05f81f52f2ae5d1',
+  'd4977be7ed3e83408ebc811118116b33',
+  '6e977be7ed3e82d4b1c2815180bef6a2',
+  '61f77be7ed3e83d9aea10194723df8a6',
+  '90877be7ed3e82c1a9b38126ea22e116',
+];
+const featured = important.map(id => dates.find(date => date.id === id)).filter(Boolean);
 const format = (value:string) => value.slice(5).replace('-','.');
 ---
 <section class="calendar" id="calendar">
+  {dates.length === 0 && <p class="empty">등록된 일정이 없어요.</p>}
   <div class="calendar-heading"><h2>일정 한 눈에 보기</h2>
     <div class="view-switch">
       <button type="button" data-view="month" aria-pressed="true">달력</button>
@@ -27,12 +38,12 @@ const format = (value:string) => value.slice(5).replace('-','.');
       <div class="date-list">
         {dates.map(d=><div class="entry" id={'date-'+d.id} data-start={d.start} data-end={d.end}>
           <time datetime={d.start}>{d.start.replaceAll('-','.')}{d.start!==d.end?' ~ '+format(d.end):''}</time>
-          <strong>{d.title}</strong><small>{d.tags.join(' · ')}</small>
+          <strong>{d.title}</strong><small>{d.tags.map(tag=>tag.replace(/^[^가-힣A-Za-z0-9]+/u,'')).join(' · ')}</small>
         </div>)}
       </div>
     </div>
-    <aside class="highlight">
-      <h3>2026년 중요 일정</h3>
+    <aside class="highlight" hidden={!featured.length}>
+      <h3>2026년 1학기 중요 일정</h3>
       {featured.map(d=>d&&<a href={'#date-'+d.id}>
         <strong>{format(d.start)}{d.end!==d.start?' ~ '+format(d.end):''}</strong>
         <span>{d.title.replace('2026 정보통신대학 ','')}</span>
@@ -42,7 +53,7 @@ const format = (value:string) => value.slice(5).replace('-','.');
 </section>
 <script>
   const calendar = document.querySelector<HTMLElement>('#calendar');
-  if (calendar) {
+  if (calendar?.querySelector('.entry')) {
     const controls = calendar.querySelector<HTMLElement>('.month-controls')!;
     const select = controls.querySelector('select')!;
     const [prev,next] = controls.querySelectorAll('button');

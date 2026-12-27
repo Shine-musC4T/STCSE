@@ -1,0 +1,12 @@
+---
+import {groups} from '../data/layout.mjs';
+import {page} from '../data/guide';
+const {calendar = false} = Astro.props;
+const labels = ['학생회 행사','대학 생활','꿀팁 게시판','과동아리'];
+---
+<nav class="shortcuts" aria-label="주제별 바로가기">
+  {calendar && <a href="#calendar">학사 일정<span class="arrow down" aria-hidden="true"></span></a>}
+  {Object.keys(groups).map((group,i)=><a href={page('guide/#'+group)}>
+    {labels[i]}<span class="arrow down" aria-hidden="true"></span>
+  </a>)}
+</nav>

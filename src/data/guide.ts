@@ -29,6 +29,10 @@ export function renderArticle(article: Article) {
     allowProtocolRelative: false,
     transformTags: {img: sanitize.simpleTransform('img', {loading:'lazy'})},
   }).replace(/<h([123])(.*?)>([\s\S]*?)<\/h\1>/g, (_,level,attrs,body) => {
+    // Only simplify decorative emoji in heading text. Preserve numbered steps and source markup.
+    body = body.replace(/(^|>)([^<]+)/gu, (_: string, prefix: string, text: string) =>
+      prefix + text.replace(/\p{Extended_Pictographic}[\uFE0F\u200D\p{Emoji_Modifier}]*/gu, '')
+    );
     const id = 'section-' + (headings.length + 1);
     headings.push({id,text:body.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').trim()});
     const tag = 'h' + (Number(level) + 1);

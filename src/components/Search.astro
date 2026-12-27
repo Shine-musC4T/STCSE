@@ -1,0 +1,61 @@
+---
+import {articleUrl, items, guide} from '../data/guide';
+import {groups} from '../data/layout.mjs';
+const entries = [
+  ...items.map(({title, slug, group}) => ({
+    title, href: articleUrl(slug), category: groups[group as keyof typeof groups],
+  })),
+  ...[guide.school, guide.council].flatMap(group => group.links.filter(link => link.url).map(link => ({
+    title: link.label, href: link.url, category: group.title,
+  })))
+];
+---
+<button class="search-open" aria-label="가이드 검색" aria-haspopup="dialog" aria-controls="search">
+  <span class="loupe" aria-hidden="true"></span>
+</button>
+<dialog id="search" aria-label="가이드 검색">
+  <form method="dialog">
+    <span class="loupe" aria-hidden="true"></span>
+    <input type="search" placeholder="가이드 제목이나 바로가기 검색" aria-label="검색어" autofocus autocomplete="off" />
+    <button>닫기</button>
+  </form>
+  <div class="results">
+    <p role="status" hidden>일치하는 제목이 없어요. 더 짧은 단어로 검색해 보세요.</p>
+    {entries.map(entry => <a href={entry.href}>
+      <span>{entry.title}</span><small>{entry.category}</small>
+    </a>)}
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#search')!;
+  const input = dialog.querySelector('input')!;
+  const results = dialog.querySelector<HTMLElement>('.results')!;
+  const rows = results.querySelectorAll('a');
+  const empty = results.querySelector('p')!;
+  const normalize = (s: string) => s.toLowerCase().replace(/\s/g, '');
+  function filter() {
+    const query = normalize(input.value);
+    let matches = 0;
+    rows.forEach(row => {
+      row.hidden = !normalize(row.textContent ?? '').includes(query);
+      if (!row.hidden) matches++;
+    });
+    empty.hidden = matches > 0;
+    results.scrollTop = 0;
+  }
+  document.querySelector('.search-open')!.addEventListener('click', () => {
+    input.value = '';
+    filter();
+    dialog.showModal();
+  });
+  input.addEventListener('input',filter);
+  input.addEventListener('keydown',event => {
+    if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      results.querySelector<HTMLAnchorElement>('a:not([hidden])')?.click();
+    }
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || (event.target as Element).closest('a')) dialog.close();
+  });
+</script>
