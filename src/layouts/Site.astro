@@ -6,6 +6,13 @@ import {page} from '../data/guide';
 import Slash from '../components/Slash.astro';
 import Search from '../components/Search.astro';
 const {title, active} = Astro.props;
+const siteName = '과기대 컴공 신입생 가이드북';
+const shareTitle = active === 'home' ? '서울과학기술대학교 컴퓨터공학과 신입생 가이드북' : `${title} | ${siteName}`;
+const description = active === 'home'
+  ? '수강신청부터 학식, 동아리까지 제43대 학생회 SLASH가 모은 새내기 학교생활 안내'
+  : '서울과학기술대학교 컴퓨터공학과 제43대 학생회 SLASH가 준비한 신입생 가이드북';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const shareImage = new URL(page('guide-share.jpg'), canonical);
 const navigation = [
   {url:'', name:'홈', current:active==='home'},
   {url:'guide/', name:'전체 가이드', current:['guide','tips','clubs','events','life'].includes(active)},
@@ -18,7 +25,22 @@ const navigation = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="서울과학기술대학교 컴퓨터공학과 신입생을 위한 수강신청 안내와 학교생활 링크" />
+    <meta name="description" content={description} />
+    {active !== 'admin' && <>
+      <link rel="canonical" href={canonical.href} />
+      <meta property="og:type" content="website" />
+      <meta property="og:locale" content="ko_KR" />
+      <meta property="og:site_name" content={siteName} />
+      <meta property="og:url" content={canonical.href} />
+      <meta property="og:title" content={shareTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={shareImage.href} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="붕어방 전경과 SLASH 로고가 담긴 과기대 컴공 신입생 가이드북 표지" />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
     <meta name="theme-color" content="#4159F6" />
     <link rel="icon" type="image/svg+xml" href={page('slash.svg')} />
     {active === 'admin' && <meta name="robots" content="noindex" />}
