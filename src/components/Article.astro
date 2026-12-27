@@ -24,10 +24,6 @@ const related = siblings.filter(item=>item.slug !== article.slug);
       <span aria-current="page">{article.title}</span>
     </nav>
     <h1>{article.title}</h1>
-    {article.slug === 'meals' && <nav class="actions hall-links" aria-label="학생회관별 메뉴판">
-      <a class="button" href={menuUrl+'#table'}>1학 메뉴판<span class="arrow" aria-hidden="true"></span></a>
-      <a class="button" href={menuUrl+'#dining'}>2학 메뉴판<span class="arrow" aria-hidden="true"></span></a>
-    </nav>}
     {!registration && article.slug !== 'council' && <p class="edition">{updatedFor2027 ? '2027 신입생 가이드북' : '2026 가이드북 수록 자료'}</p>}
     {registration && <div class="actions">
       <a class="button primary" {...linkProps(registrationUrl)}>수강신청 시스템<span class="arrow external" aria-hidden="true"></span></a>
@@ -51,7 +47,13 @@ const related = siblings.filter(item=>item.slug !== article.slug);
       </nav>
     </aside>
     <div class="article-wrap">
-      <article class="prose" set:html={html} />
+      <article class="prose">
+        {article.slug === 'meals' && <nav class="actions hall-links" aria-label="학생회관별 메뉴판">
+          <a class="button" href={menuUrl+'#table'}>1학 메뉴판<span class="arrow" aria-hidden="true"></span></a>
+          <a class="button" href={menuUrl+'#dining'}>2학 메뉴판<span class="arrow" aria-hidden="true"></span></a>
+        </nav>}
+        <Fragment set:html={html} />
+      </article>
       <nav class="related" aria-label="같은 주제의 글">
         <h2>{groups[group]}</h2>
         <ul class="tiles">{related.map(item=><li><a class="tile" href={articleUrl(item.slug)}>{item.title}<span class="arrow" aria-hidden="true"></span></a></li>)}</ul>
@@ -60,8 +62,9 @@ const related = siblings.filter(item=>item.slug !== article.slug);
   </div>
 </Site>
 <style>
-  .hall-links { gap:10px; }
-  .hall-links a { background:var(--accent); color:white; padding-inline:clamp(12px,4vw,20px); gap:12px; }
+  .hall-links { gap:10px; font-size:1rem; line-height:1.4; }
+  .hall-links + :global(h2) { margin-top:24px; }
+  .hall-links a { background:var(--accent); color:white; text-decoration:none; padding-inline:clamp(12px,4vw,20px); gap:12px; }
   .hall-links a:hover { background:var(--pressed); }
 </style>
 <script>
