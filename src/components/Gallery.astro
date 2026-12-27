@@ -4,18 +4,16 @@ import {articleUrl, items} from '../data/guide';
 import {photoUrl} from '../data/photo';
 interface Props {group: keyof typeof groups; onIndex?:boolean}
 const {group} = Astro.props;
-const photo = group === 'life' && Astro.props.onIndex ? 'lounge' : group;
 const descriptions = {
   events: '2024 서울과기대 어의대동제 ‘항해’ 무대와 관객들',
   life: '가을 단풍이 물든 서울과기대 붕어방',
-  lounge: '학생들이 모여 있는 서울과기대 글로벌 라운지',
   tips: '제1학생회관 카페 주문대',
   clubs: '미래관 테라스에서 간식을 나누는 컴퓨터공학과 EC 동아리 회원들',
 };
 const articles = items.filter(item => item.group === group);
 ---
 <section class:list={['gallery',group]} id={Astro.props.onIndex?undefined:group}>
-  <img class="chapter-art" src={photoUrl('chapters/'+photo+'.webp')} alt={descriptions[photo]} loading="lazy" />
+  <img class="chapter-art" src={photoUrl('chapters/'+group+'.webp')} alt={descriptions[group]} loading="lazy" />
   <h2>{groups[group]} <small>{articles.length}편</small></h2>
   {articles.length ? (
     <ul class="tiles">
