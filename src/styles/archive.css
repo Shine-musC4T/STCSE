@@ -31,8 +31,7 @@
 .highlight a { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: 8px; padding: 13px 0; border-bottom: 1px solid var(--line); font-weight: 580; }
 .highlight strong { font-weight: 650; color: var(--accent); }
 .highlight a:hover span { text-decoration: underline; }
-.calendar:has(.empty) :is(.calendar-inner,.view-switch) { display: none; }
-.calendar:has(.empty) { display: flex; flex-direction: column-reverse; }
+.month-empty { padding: 12px 4px; color: var(--subtle); }
 .calendar-inner:has(.highlight[hidden]) { grid-template-columns: 1fr; }
 @container (max-width: 1000px) {
   .dates { display: block; }
