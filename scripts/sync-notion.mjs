@@ -192,7 +192,7 @@ async function render(blocks) {
       html += '<blockquote'+attr+'>'+value+content+'</blockquote>';
     } else if (httpUrl(data.url)) {
       html += '<a href="'+escape(data.url)+'">'+(rich(data.caption)||escape(data.url))+'</a>';
-    } else if (compact(block.id) === '62477be7ed3e8291853c81c510ae7479') {
+    } else if (block.id && compact(block.id) === '62477be7ed3e8291853c81c510ae7479') {
       html += '<a href="https://www.seoultech.ac.kr/life/student/organ/club">중앙 동아리 안내</a>';
     } else {
       html += (value ? '<p'+attr+'>'+value+'</p>' : '')+content;
