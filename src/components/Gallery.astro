@@ -1,12 +1,13 @@
 ---
 import {groups} from '../data/layout.mjs';
-import {articleUrl, items} from '../data/guide';
-interface Props {group: keyof typeof groups}
+import {articleUrl, items, page} from '../data/guide';
+interface Props {group: keyof typeof groups; onIndex?:boolean}
 const {group} = Astro.props;
 const articles = items.filter(item => item.group === group);
 ---
-<section class:list={['gallery',group]} id={group}>
-  <h2>{groups[group]}</h2>
+<section class:list={['gallery',group]} id={Astro.props.onIndex?undefined:group}>
+  <img class="chapter-art" src={page('chapters/'+group+'.webp')} alt="" loading="lazy" />
+  <h2>{groups[group]} <small>{articles.length}편</small></h2>
   {articles.length ? (
     <ul class="tiles">
       {articles.map(item => <li>

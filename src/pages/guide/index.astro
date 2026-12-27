@@ -3,15 +3,15 @@ import Site from '../../layouts/Site.astro';
 import Topics from '../../components/Topics.astro';
 import Gallery from '../../components/Gallery.astro';
 import {groups} from '../../data/layout.mjs';
-import {page} from '../../data/guide';
+import {items} from '../../data/guide';
 ---
 <Site title="가이드북 전체 보기" active="guide">
-  <header class="page-intro">
-    <a class="back" href={page()}>← 가이드북 홈</a>
-    <h1>가이드북 전체 보기</h1>
+  <header class="guide-intro">
+    <h1>전체 가이드</h1>
+    <p>학생회 행사부터 선배들의 꿀팁까지, {items.length}편의 학교생활 안내</p>
   </header>
   <Topics />
-  <div class="home-grid">
-    {Object.keys(groups).map(group => <div class="widget half"><Gallery group={group as keyof typeof groups}/></div>)}
+  <div class="home-grid collection">
+    {Object.keys(groups).map(group => <div class="widget half"><Gallery onIndex group={group as keyof typeof groups}/></div>)}
   </div>
 </Site>

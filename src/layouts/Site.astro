@@ -20,21 +20,23 @@ const navigation = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="서울과학기술대학교 컴퓨터공학과 신입생을 위한 수강신청 안내와 학교생활 링크" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content={active==='home'?'#9eedfa':'#ffffff'} />
     {active === 'admin' && <meta name="robots" content="noindex" />}
     {active === 'admin' && import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'" />}
     <title>{title} | COMPASS</title>
   </head>
-  <body>
+  <body data-section={active}>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
     <header class="site-header">
       <div class="shell header-inner">
         <a href={page()} class="brand"><Compass />COMPASS</a>
-        <span class="department">서울과학기술대학교 컴퓨터공학과</span>
-        <nav aria-label="주 메뉴">
+        <nav aria-label="주 메뉴" id="navigation">
           {navigation.map(link=><a href={page(link.url)} aria-current={link.current?'page':undefined}>{link.name}</a>)}
         </nav>
         <Search />
+        <button type="button" class="menu-toggle" aria-controls="navigation" aria-label="주 메뉴 열기" aria-expanded="false">
+          <span></span><span></span>
+        </button>
       </div>
     </header>
     <main class="shell" id="main"><slot /></main>
@@ -46,3 +48,29 @@ const navigation = [
     </footer>
   </body>
 </html>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const nav = document.querySelector<HTMLElement>('#navigation')!;
+  function showMenu(open: boolean) {
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open ? '주 메뉴 닫기' : '주 메뉴 열기');
+    nav.classList.toggle('expanded',open);
+  }
+  toggle.addEventListener('click',()=>{
+    const open = !nav.classList.contains('expanded');
+    showMenu(open);
+    if (open) nav.querySelector('a')?.focus({preventScroll:true});
+  });
+  document.addEventListener('keydown',event=>{
+    if (event.key === 'Escape' && nav.classList.contains('expanded')) {
+      showMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click',event=>{
+    if (!toggle.contains(event.target as Node)) showMenu(false);
+  });
+  document.addEventListener('focusin',event=>{
+    if (!(event.target as Element).closest('.header-inner')) showMenu(false);
+  });
+</script>

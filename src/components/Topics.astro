@@ -1,12 +1,31 @@
 ---
-import {groups} from '../data/layout.mjs';
 import {page} from '../data/guide';
-const {calendar = false} = Astro.props;
-const labels = ['학생회 행사','대학 생활','꿀팁 게시판','과동아리'];
+const {home=false,calendar=false} = Astro.props;
+const sections = [
+  {id:'events', title:'학생회 행사', icon:'M7 14 4 21l4-1.6m2.5-1L17 16l-9-9-2 5 M11 5l1-3 M16 8l5-5 M18 12l4-1 M7 11l5 5 M17 2v1 M22 6v1'},
+  {id:'life', title:'대학 생활', icon:'M2 9l10-5 10 5-10 5L2 9z M6 11v6q6 5 12 0v-6 M22 9v7'},
+  {id:'tips', title:'꿀팁 게시판', icon:'M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8z M10 21h4 M12 17v-6m-2-2 2 2 2-2'},
+  {id:'clubs', title:'과동아리', icon:'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0z M1 20c0-7 14-7 14 0 M16 5a3.5 3.5 0 0 1 0 7 M18 15q5 .8 5 5'}
+];
+if (calendar) sections.unshift({id:'calendar', title:'학사 일정', icon:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4m10-4v4M3 10h18 M8 15h2'});
 ---
-<nav class="shortcuts" aria-label="주제별 바로가기">
-  {calendar && <a href="#calendar">학사 일정<span class="arrow down" aria-hidden="true"></span></a>}
-  {Object.keys(groups).map((group,i)=><a href={page('guide/#'+group)}>
-    {labels[i]}<span class="arrow down" aria-hidden="true"></span>
+<nav class={home?'shortcuts':'filters'} aria-label={home?'주제별 바로가기':'주제별 보기'}>
+  {!home && <a href="#all" id="all" aria-current="true">전체</a>}
+  {sections.map(({id,title,icon}) => <a href={(home && id!=='calendar'?page('guide/'):'')+'#'+id} id={home?undefined:id}>
+    {home && <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d={icon}/></svg>}
+    {title}
   </a>)}
 </nav>
+<script>
+  const filters = document.querySelectorAll<HTMLAnchorElement>('.filters a');
+  if (filters.length) {
+    const chapters = document.querySelectorAll<HTMLElement>('.collection .widget');
+    function update() {
+      const current = Array.from(filters).find(link=>link.hash===location.hash) ?? filters[0];
+      filters.forEach(link=>link.setAttribute('aria-current',String(link===current)));
+      chapters.forEach(section=>{section.hidden = current.id!=='all' && !section.querySelector('.'+current.id)});
+    }
+    window.addEventListener('hashchange',update);
+    update();
+  }
+</script>

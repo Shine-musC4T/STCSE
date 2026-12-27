@@ -1,4 +1,5 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
+import { fillCallouts } from './callouts.mjs';
 
 const fallback = JSON.parse(await readFile(new URL('../src/data/fallback.json', import.meta.url), 'utf8'));
 const destination = new URL('../src/data/notion.generated.json', import.meta.url);
@@ -25,7 +26,7 @@ async function notion(path, body) {
       headers: {
         'Content-Type': 'application/json',
         Authorization: 'Bearer ' + token,
-        'Notion-Version': '2025-09-03',
+        'Notion-Version': path.endsWith('/markdown') ? '2026-03-11' : '2025-09-03',
       },
       redirect: 'error',
       signal: AbortSignal.timeout(20_000),
@@ -126,7 +127,10 @@ function rich(spans = []) {
     if (span.mention?.database?.id && compact(span.mention.database.id)==='9c677be7ed3e822fa941018165fb5cd9') {
       return '<a href="HOME#events">'+result+'</a>';
     }
-    const href = span.href ?? span.text?.link?.url;
+    const href = (span.href ?? span.text?.link?.url)?.replace(
+      /^https:\/\/teamcrazyperformance\.com\/announcement%EB%A5%BC$/i,
+      'https://teamcrazyperformance.com/announcement'
+    );
     if (httpUrl(href) || href?.startsWith('mailto:')) return '<a href="'+escape(href)+'">'+result+'</a>';
     return result;
   }).join('');
@@ -217,7 +221,13 @@ async function readArchive() {
       const old = initial.items.find(item=>item.id===id);
       const slug = id===compact(courseId) ? 'registration' : old?.slug || id;
       const title = pageTitle(record);
-      const html = await render(await children(record.id));
+      const blocks = await children(record.id);
+      if (slug === 'meals' || slug === 'classes') {
+        const source = await notion('pages/'+record.id+'/markdown');
+        if (source.truncated) throw new Error('목록 원문이 잘렸어요.');
+        console.log(slug, '추가로 읽은 항목', fillCallouts(flatten(blocks),source.markdown));
+      }
+      const html = await render(blocks);
       if (!html && old?.html) throw new Error('기존 안내문이 비어 있어요. 노션 읽기 권한을 확인해 주세요.');
       const icon = record.icon?.emoji || old?.icon || (group==='clubs'?title:'📌');
       const cover = record.cover ? await media(record.cover,'cover-'+id) : undefined;
