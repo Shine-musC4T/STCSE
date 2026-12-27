@@ -15,7 +15,7 @@ const related = items.filter(item=>item.group === article.group && item.slug !==
   <header class="page-intro">
     <a class="back" href={page('guide/#'+article.group)}>← {section}</a>
     <h1>{article.title}</h1>
-    <p class="edition">컴패스 학생회 · 2026 가이드북 수록 자료</p>
+    <p class="edition">2026 가이드북 수록 자료</p>
     {registration && <div class="actions">
       <a class="button primary" href={registrationUrl}>수강신청 시스템<span class="arrow external" aria-hidden="true"></span></a>
       <a class="button quiet" href={academicNotices}>최신 학사공지<span class="arrow external" aria-hidden="true"></span></a>

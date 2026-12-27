@@ -7,7 +7,7 @@ on:
     - cron: '23 */2 * * *'
 
 concurrency:
-  group: compass-pages
+  group: slash-pages
   cancel-in-progress: false
 
 permissions:

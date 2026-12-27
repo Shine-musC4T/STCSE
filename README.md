@@ -1,4 +1,4 @@
-# COMPASS 신입생 가이드북
+# SLASH 신입생 가이드북
 
 서울과학기술대학교 컴퓨터공학과 신입생을 위한 Astro 정적 사이트예요. 원본 가이드북의 2025~2026년 일정 46건, 주관 행사 8편, 대학생활 8편, 꿀팁 8편, 과동아리 6편과 본문 사진 49장을 담고 있어요. [홈페이지](https://shine-musc4t.github.io/STCSE/) · [전체 가이드](https://shine-musc4t.github.io/STCSE/guide/)
 
@@ -49,3 +49,17 @@ ASTRO_TELEMETRY_DISABLED=1 npm run dev
 - 기존 노션 버튼의 대상은 API가 제공하지 않아 초기 링크 목록을 사용해요. 학생회 홈페이지는 원본의 도메인 확정 대기 상태예요. 카카오톡은 [이전 공개 가이드북](https://special-playroom-334.notion.site/)의 채널을 넣었어요. 중앙동아리는 [학교 공식 안내](https://www.seoultech.ac.kr/life/student/organ/club)로 연결해요.
 - 학사 일정의 달력과 전체 일정 표에는 노션 데이터베이스의 날짜를 표시해요. 중요 일정 7건의 선택, 갤러리 순서와 가이드북 버전 이력은 초기 배치를 기준으로 관리해요. 별도의 2027년 수강신청 기간은 [학교 학사일정](https://www.seoultech.ac.kr/life/sch/common/?typ=3)을 참고했어요.
 - 노션을 연동하면 위 데이터베이스에 추가하는 글과 연락처, 이미지를 포함한 본문이 공개돼요. 공개할 자료만 넣어 주세요.
+
+## 사이트 로고와 사진
+
+서울과학기술대학교 컴퓨터공학과 제43대 학생회 SLASH의 제공 로고를 바탕으로 벡터 로고와 커서 모양 파비콘을 제작했어요. 대표 색상은 `#4159F6`이에요. 노션 원문에 있는 역대 학생회 명칭과 당시 안내 자료는 그대로 유지해요.
+
+표지와 네 개 주제에는 [Unsplash License](https://unsplash.com/license)로 제공된 사진을 사용해요. 주제를 소개하는 사진으로, 서울과기대 캠퍼스나 실제 학과 행사를 촬영한 기록 사진으로 표기하지 않아요.
+
+| 사용 위치 | 사진과 작가 |
+| --- | --- |
+| 홈 표지 | [돌로미티 초원 · Karsten Winegeart](https://unsplash.com/photos/wooden-huts-in-dolomites-meadow-kqwRj8HLTes) |
+| 학생회 행사 | [공연장 · Marcel Strauß](https://unsplash.com/photos/crowd-enjoying-a-concert-with-blue-stage-lights-ubwn8GI9-2o) |
+| 대학 생활 | [등굣길 · Brelyn Bashrum](https://unsplash.com/photos/students-walk-among-trees-on-a-sunny-day-PWPyzFFv5LM) |
+| 꿀팁 게시판 | [창가 책상 · Todd Jiang](https://unsplash.com/photos/a-cup-of-coffee-on-a-desk-by-the-window-3rWku5vMyNw) |
+| 과동아리 | [노트북으로 함께 작업하는 모습 · Compagnons](https://unsplash.com/photos/people-working-on-laptops-at-a-table-Uywp-JHgVP4) |

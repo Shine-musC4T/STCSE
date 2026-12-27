@@ -16,15 +16,15 @@ const {registration} = guide;
   <section class="cover">
     <div class="cover-copy">
       <h1>{title.replace('컴공 신입생','컴공\n신입생')}</h1>
-      <p>서울과학기술대학교 컴퓨터공학과 컴패스 학생회</p>
+      <p>서울과학기술대학교 컴퓨터공학과 제43대 학생회 SLASH</p>
       <div class="actions">
         <a class="button primary" href={page('registration/')}>수강신청 안내<span class="arrow" aria-hidden="true"></span></a>
         <a class="button quiet" href={page('guide/#tips')}>선배의 꿀팁<span class="arrow" aria-hidden="true"></span></a>
       </div>
     </div>
     <picture>
-      <source media="(max-width: 670px)" srcset={page('spring-mobile.webp')} />
-      <img src={page('spring.webp')} width="1774" height="887" alt="" fetchpriority="high" />
+      <source media="(max-width: 670px)" srcset={page('meadow-mobile.webp')} />
+      <img src={page('meadow.webp')} width="2400" height="1800" alt="" fetchpriority="high" />
     </picture>
   </section>
   <Topics home calendar={widgets.some(widget => widget.id === 'calendar')} />
@@ -34,7 +34,7 @@ const {registration} = guide;
         {id === 'welcome' && <section class="greeting">
           <h2>학생회 인사말</h2>
           {body.split(/\n\s*\n/).map(paragraph=><p>
-            {paragraph.replace(/ (\p{Extended_Pictographic})/gu, '\u00a0$1').split(/(컴패스\(COMPASS\) 학생회|신입생 가이드북)/).map((s,i)=>i%2?<strong>{s}</strong>:s)}
+            {paragraph.replace(/ (\p{Extended_Pictographic})/gu, '\u00a0$1').split(/(신입생 가이드북)/).map((s,i)=>i%2?<strong>{s}</strong>:s)}
           </p>)}
         </section>}
         {id === 'registration' && (

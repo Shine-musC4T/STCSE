@@ -1,10 +1,9 @@
 ---
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
-import '@fontsource/archivo-black/latin.css';
 import '../styles/site.css';
 import '../styles/archive.css';
 import {page} from '../data/guide';
-import Compass from '../components/Compass.astro';
+import Slash from '../components/Slash.astro';
 import Search from '../components/Search.astro';
 const {title, active} = Astro.props;
 const navigation = [
@@ -20,16 +19,17 @@ const navigation = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="서울과학기술대학교 컴퓨터공학과 신입생을 위한 수강신청 안내와 학교생활 링크" />
-    <meta name="theme-color" content={active==='home'?'#9eedfa':'#ffffff'} />
+    <meta name="theme-color" content="#4159F6" />
+    <link rel="icon" type="image/svg+xml" href={page('slash.svg')} />
     {active === 'admin' && <meta name="robots" content="noindex" />}
     {active === 'admin' && import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'" />}
-    <title>{title} | COMPASS</title>
+    <title>{title} | SLASH</title>
   </head>
   <body data-section={active}>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a href={page()} class="brand"><Compass />COMPASS</a>
+        <a href={page()} class="brand" aria-label="SLASH 신입생 가이드북 홈"><Slash /></a>
         <nav aria-label="주 메뉴" id="navigation">
           {navigation.map(link=><a href={page(link.url)} aria-current={link.current?'page':undefined}>{link.name}</a>)}
         </nav>
@@ -42,7 +42,7 @@ const navigation = [
     <main class="shell" id="main"><slot /></main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <span><b>COMPASS</b> 서울과학기술대 컴퓨터공학과 신입생 가이드북</span>
+        <span class="signature"><Slash />서울과학기술대학교 컴퓨터공학과 제43대 학생회 SLASH</span>
         <a href={page('admin/')}>레이아웃 관리</a>
       </div>
     </footer>
