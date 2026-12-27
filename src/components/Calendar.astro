@@ -1,5 +1,6 @@
 ---
 import {dates as archiveDates} from '../data/guide';
+import MobileFold from './MobileFold.astro';
 const year = 2027;
 const months = Array.from({length: 12}, (_, i) => year + '-' + String(i + 1).padStart(2, '0'));
 const dates = archiveDates.filter(d => d.start.startsWith(year + '-'));
@@ -34,11 +35,12 @@ const format = (value:string) => value.slice(5).replace('-','.');
       </div>
     </div>
     <aside class="highlight" hidden={!featured.length}>
-      <h3>{year}년 중요 일정</h3>
-      {featured.map(d=><a href={'#date-'+d.id}>
-        <strong>{format(d.start)}{d.end!==d.start?' ~ '+format(d.end):''}</strong>
-        <span>{d.title.replace(/^\d{4}학년도 | \(\d{4}학년도 [12]학기\)$/g, '')}</span>
-      </a>)}
+      <MobileFold id="highlight" title={year + '년 중요 일정'} heading="h3">
+        {featured.map(d=><a href={'#date-'+d.id}>
+          <strong>{format(d.start)}{d.end!==d.start?' ~ '+format(d.end):''}</strong>
+          <span>{d.title.replace(/^\d{4}학년도 | \(\d{4}학년도 [12]학기\)$/g, '')}</span>
+        </a>)}
+      </MobileFold>
     </aside>
   </div>
 </section>

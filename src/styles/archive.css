@@ -53,6 +53,11 @@
   .highlight a { grid-template-columns: 1fr; }
   .month-controls select { font-size: .95rem; padding: 4px; }
 }
+@media (max-width: 670px) {
+  .calendar-inner { row-gap: 20px; }
+  .highlight h3 { font-size: var(--heading); }
+  .highlight a:last-child { border-bottom: 0; }
+}
 
 .breadcrumbs { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; color:var(--subtle); font-size:.94rem; font-weight:550; }
 .breadcrumbs > * { display:flex; align-items:center; gap:12px; }

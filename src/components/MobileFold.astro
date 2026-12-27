@@ -1,0 +1,42 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  heading: 'h2' | 'h3';
+}
+const {id, title, heading: Heading} = Astro.props;
+---
+<Heading id={id + '-title'} class="fold-heading">
+  <span>{title}</span>
+  <button type="button" aria-expanded="false" aria-controls={id + '-content'}>
+    {title}
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</Heading>
+<div id={id + '-content'} class="fold-content"><slot /></div>
+
+<script>
+  for (const button of document.querySelectorAll('.fold-heading button')) {
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
+</script>
+
+<style>
+  .fold-heading button { display: none; }
+  @media (max-width: 670px) and (scripting: enabled) {
+    .fold-heading { margin-block: 0; }
+    .fold-heading span,
+    .fold-heading:has([aria-expanded="false"]) + .fold-content { display: none; }
+    .fold-heading button {
+      width: 100%; min-height: 64px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; text-align: left;
+    }
+    svg { flex: none; color: var(--accent); background: var(--tint); border-radius: 50%; padding: 4px; width: 28px; height: 28px; }
+    [aria-expanded="true"] svg { transform: rotate(180deg); }
+    .fold-content { padding-bottom: 12px; }
+  }
+</style>

@@ -143,6 +143,22 @@ body:has(dialog[open]) { overflow: hidden; }
   main { padding-bottom: 48px; }
   .home-grid { grid-template-columns: minmax(0,1fr); gap: 36px 0; margin-top: 32px; }
   .widget { grid-column: 1/-1; }
+  .home-grid:not(.collection) { row-gap: 0; }
+  .home-grid:not(.collection) > .widget + .widget { margin-top: 26px; }
+  .home-grid > .widget:has(.directory) + .widget:has(.directory) { margin-top: 0; }
+  .directory { border-bottom: 1px solid var(--line); }
+  .widget:first-child .directory { border-top: 1px solid var(--line); }
+  .directory .link-list li:last-child { border-bottom: 0; }
+
+  /* Full-width bands separate sections from the fine rules between list items. */
+  [data-section=home] .widget + .widget:has(.directory,.calendar,.gallery)::before,
+  .calendar .highlight::before {
+    content: ''; display: block; height: 8px; background: var(--wash);
+    margin-inline: calc(-1 * var(--gutter)); margin-bottom: 2px;
+  }
+  [data-section=home] .widget + .widget:has(.calendar,.gallery)::before { margin-bottom: 26px; }
+  [data-section=home] .widget:has(.directory) + .widget:has(.directory)::before { display: none; }
+  [data-section=home] .widget:has(.highlight:not([hidden])) + .widget:has(.gallery) { margin-top: 2px; }
 
   .greeting h2,.directory h2,.gallery h2 { margin-bottom: 12px; }
   .greeting p { font-size: 1rem; line-height: 1.62; }

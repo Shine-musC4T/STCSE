@@ -1,15 +1,17 @@
 ---
 import {guide, linkProps} from '../data/guide';
+import MobileFold from './MobileFold.astro';
 interface Props { group: 'school' | 'council' }
 const {group} = Astro.props;
 const {title, links} = guide[group];
 ---
 <section class:list={['directory',group]} id={group} aria-labelledby={group + '-title'}>
-  <h2 id={group + '-title'}>{title}</h2>
-  {links.length ? <ul class="link-list">
-    {links.map(({label, url}) => <li>
-      {url ? <a {...linkProps(url)}>{label}<span class="arrow external" aria-hidden="true"></span></a>
-        : <div class="pending">{label}<small>도메인 확정 후 업데이트 예정</small></div>}
-    </li>)}
-  </ul> : <p class="empty">등록된 링크가 없어요.</p>}
+  <MobileFold id={group} title={title} heading="h2">
+    {links.length ? <ul class="link-list">
+      {links.map(({label, url}) => <li>
+        {url ? <a {...linkProps(url)}>{label}<span class="arrow external" aria-hidden="true"></span></a>
+          : <div class="pending">{label}<small>도메인 확정 후 업데이트 예정</small></div>}
+      </li>)}
+    </ul> : <p class="empty">등록된 링크가 없어요.</p>}
+  </MobileFold>
 </section>
