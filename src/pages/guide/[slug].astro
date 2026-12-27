@@ -1,0 +1,11 @@
+---
+import Article from '../../components/Article.astro';
+import {items} from '../../data/guide';
+
+export function getStaticPaths() {
+  return items.filter(item => item.slug !== 'registration').map(article => ({
+    params: {slug:article.slug}, props:{article}
+  }));
+}
+---
+<Article article={Astro.props.article} />

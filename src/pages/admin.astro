@@ -1,0 +1,43 @@
+---
+import Site from '../layouts/Site.astro';
+import {page} from '../data/guide';
+const repository = process.env.PAGES_REPOSITORY ?? 'Shine-musC4T/STCSE';
+---
+<Site title="레이아웃 관리" active="admin">
+  <header class="page-intro">
+    <a class="back" href={page()}>← 가이드북 홈</a>
+    <h1>레이아웃 관리</h1>
+    <p>홈 위젯의 순서, 너비, 표시 여부를 바꿔요. 안내문과 링크는 노션에서 수정해요.</p>
+  </header>
+  <div id="admin" data-repository={repository}>
+    <section class="admin-panel" id="login">
+      <h2>GitHub 관리자 로그인</h2>
+      <p>가이드북 저장소 쓰기 권한이 있는 본인 계정의 세분화 토큰을 사용해요.</p>
+      <form id="login-form">
+        <label class="field">GitHub 토큰
+          <input id="access-token" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…" />
+        </label>
+        <button class="button primary" type="submit">권한 확인하고 로그인</button>
+        <a class="button quiet" href="https://github.com/settings/personal-access-tokens/new">토큰 만들기 ↗</a>
+      </form>
+      <p>토큰은 이 페이지를 닫거나 로그아웃하면 사라져요. 저장소 권한은 <code>Contents: Read and write</code>를 사용해요.</p>
+    </section>
+    <section class="admin-panel" id="editor" hidden>
+      <div class="header-inner">
+        <h2 id="account">GitHub 계정</h2>
+        <button class="button quiet" id="logout" type="button">로그아웃</button>
+      </div>
+      <form id="layout-form">
+        <ul class="admin-list" id="widget-list" aria-label="위젯 순서"></ul>
+        <h3>배치 미리보기</h3>
+        <div class="admin-preview" id="layout-preview"></div>
+        <p>저장하면 GitHub Actions가 변경된 배치를 배포해요.</p>
+        <button class="button primary" type="submit">레이아웃 저장</button>
+      </form>
+    </section>
+    <output id="status" role="status" aria-live="polite"></output>
+  </div>
+  <script>
+    import '../scripts/admin';
+  </script>
+</Site>

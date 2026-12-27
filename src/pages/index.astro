@@ -1,0 +1,54 @@
+---
+import Site from '../layouts/Site.astro';
+import Compass from '../components/Compass.astro';
+import LinkCard from '../components/LinkCard.astro';
+import Calendar from '../components/Calendar.astro';
+import Gallery from '../components/Gallery.astro';
+import {guide, page} from '../data/guide';
+import layout from '../data/layout.json';
+import {groups,validateLayout} from '../data/layout.mjs';
+---
+<Site title={guide.welcome.title} active="home">
+  <section class="cover">
+    <div class="cover-copy">
+      <p>서울과학기술대학교 컴퓨터공학과</p>
+      <h1>{guide.welcome.title}</h1>
+      <div class="hero-actions">
+        <a class="button primary" href={page('registration/')}>수강신청 준비하기 →</a>
+        <a class="button quiet" href={page('guide/#tips')}>선배의 꿀팁 ↗</a>
+      </div>
+    </div>
+    <Compass />
+  </section>
+  <nav class="shortcuts" aria-label="주제별 바로가기">
+    <a href="#calendar">학사 일정</a>
+    {Object.keys(groups).map((group,i)=><a href={page('guide/#'+group)}>{['학생회 행사','대학 생활','꿀팁 게시판','과동아리'][i]}</a>)}
+  </nav>
+  <div class="home-grid">
+    {validateLayout(layout).filter(widget => widget.visible).map(({id, width}) => (
+      <div class:list={['widget', width]}>
+        {id === 'welcome' && <section class="greeting">
+          <h2>📢 인사말</h2>
+          {guide.welcome.body.split(/\n\s*\n/).map(paragraph=><p>{paragraph.split(/(컴패스\(COMPASS\) 학생회|신입생 가이드북)/).map((s,i)=>i%2?<strong>{s}</strong>:s)}</p>)}
+        </section>}
+        {id === 'registration' && (
+          <a class="schedule-card" href={page('registration/')}>
+            <span class="schedule-icon" aria-hidden="true">▤</span>
+            <div><h2>{guide.registration.title}</h2><p>{guide.registration.scheduleNote}</p></div>
+            <span class="schedule-date">{guide.registration.schedule}</span>
+            <span class="schedule-arrow" aria-hidden="true">→</span>
+          </a>
+        )}
+        {(id === 'school' || id === 'council') && <LinkCard group={id} />}
+        {id === 'calendar' && <Calendar />}
+        {Object.hasOwn(groups,id) && <Gallery group={id as keyof typeof groups} />}
+        {id === 'history' && <section class="history">
+          <h2>가이드북 버전</h2>
+          <ul><li>release ㅣ 1.0.ver</li>
+            <li><details><summary>update ㅣ 1.1 ver (02/28)</summary>PLUM 동아리 지원 링크 추가</details></li>
+            <li>release ㅣ 2.0 ver (03/03)</li></ul>
+        </section>}
+      </div>
+    ))}
+  </div>
+</Site>

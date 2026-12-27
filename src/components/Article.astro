@@ -1,0 +1,40 @@
+---
+import Site from '../layouts/Site.astro';
+import {renderArticle, items, page, articleUrl, guide, registrationUrl, academicCalendar, academicNotices} from '../data/guide';
+import type {Article} from '../data/guide';
+import {groups} from '../data/layout.mjs';
+
+interface Props { article: Article }
+const {article} = Astro.props;
+const {html,headings} = renderArticle(article);
+const registration = article.slug === 'registration';
+const section = groups[article.group as keyof typeof groups];
+const related = items.filter(item=>item.group === article.group && item.slug !== article.slug);
+---
+<Site title={article.title} active={registration ? 'registration' : article.group}>
+  <header class="page-intro">
+    <a class="back" href={page('guide/#'+article.group)}>← {section}</a>
+    <h1>{article.title}</h1>
+    <p class="edition">컴패스 학생회 · 2026 가이드북 수록 자료</p>
+    {registration && <div class="hero-actions">
+      <a class="button primary" href={registrationUrl}>수강신청 시스템 ↗</a>
+      <a class="button quiet" href={academicNotices}>최신 학사공지 ↗</a>
+    </div>}
+  </header>
+  <div class="guide-grid">
+    <aside class="guide-aside">
+      {registration && <div class="guide-date"><span>{guide.registration.scheduleNote}</span><strong>{guide.registration.schedule}</strong><a href={academicCalendar}>대학 학사일정 ↗</a></div>}
+      {headings.length > 1 && <details class="outline" open>
+        <summary>이 글의 목차</summary>
+        <nav aria-label="이 글의 목차">{headings.map(({id,text}) => <a href={'#'+id}>{text}</a>)}</nav>
+      </details>}
+    </aside>
+    <div class="article-wrap">
+      <article class="prose" set:html={html} />
+      <nav class="related" aria-label="같은 주제의 글">
+        <h2>{section}</h2>
+        {related.map(item=><a href={articleUrl(item.slug)}>{item.title} →</a>)}
+      </nav>
+    </div>
+  </div>
+</Site>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+src/data/notion.generated.json
+.DS_Store
+src/data/notion.generated.json.next
+work/
+public/synced/
+src/data/archive.generated.json*

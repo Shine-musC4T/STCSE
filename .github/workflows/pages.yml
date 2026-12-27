@@ -1,0 +1,63 @@
+name: Build and publish guidebook
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */2 * * *'
+
+concurrency:
+  group: compass-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PAGES_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Read Notion content
+        run: npm run sync:notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_REQUIRED: ${{ vars.NOTION_REQUIRED }}
+          NOTION_HOME_ID: ${{ vars.NOTION_HOME_ID }}
+          NOTION_EVENTS_SOURCE: ${{ vars.NOTION_EVENTS_SOURCE }}
+          NOTION_LIFE_SOURCE: ${{ vars.NOTION_LIFE_SOURCE }}
+          NOTION_TIPS_SOURCE: ${{ vars.NOTION_TIPS_SOURCE }}
+          NOTION_CLUBS_SOURCE: ${{ vars.NOTION_CLUBS_SOURCE }}
+          NOTION_CALENDAR_SOURCE: ${{ vars.NOTION_CALENDAR_SOURCE }}
+          NOTION_REGISTRATION_ID: ${{ vars.NOTION_REGISTRATION_ID }}
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

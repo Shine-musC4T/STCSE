@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import LinkCard from '../components/LinkCard.astro';
+import {page} from '../data/guide';
+---
+<Site title="학교·학생회 링크" active="links">
+  <header class="page-intro">
+    <a class="back" href={page()}>← 가이드북 홈</a>
+    <h1>학교·학생회 링크</h1>
+  </header>
+  <div class="home-grid">
+    <div class="widget half"><LinkCard group="school" /></div>
+    <div class="widget half"><LinkCard group="council" /></div>
+  </div>
+</Site>

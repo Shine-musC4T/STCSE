@@ -1,0 +1,104 @@
+---
+import {dates} from '../data/guide';
+const months = [...new Set(dates.map(d=>d.start.slice(0,7)))].sort();
+const defaultMonth = months.find(m=>m==='2026-02') ?? months.at(-1);
+const important = ['e6e77be7','2ca77be7','2f177be7','d4977be7','6e977be7','5ce77be7','90877be7'];
+const featured = important.map(prefix=>dates.find(d=>d.id.startsWith(prefix))).filter(Boolean);
+const format = (value:string) => value.slice(5).replace('-','.');
+---
+<section class="calendar" id="calendar">
+  <div class="calendar-heading"><h2>일정 한 눈에 보기</h2>
+    <div class="view-switch">
+      <button type="button" data-view="month" aria-pressed="true">달력</button>
+      <button type="button" data-view="all" aria-pressed="false">전체 일정</button>
+    </div>
+  </div>
+  <div class="calendar-inner">
+    <div class="dates">
+      <h3>컴퓨터공학과 & 학사 일정</h3>
+      <div class="month-controls" hidden>
+        <button aria-label="이전 달" type="button">‹</button>
+        <select aria-label="일정 월 선택">
+          {months.map(m=><option value={m} selected={m===defaultMonth}>{m.slice(0,4)}년 {Number(m.slice(5))}월</option>)}
+        </select>
+        <button aria-label="다음 달" type="button">›</button>
+      </div>
+      <div id="month-grid" aria-live="polite" hidden></div>
+      <div class="date-list">
+        {dates.map(d=><div class="entry" id={'date-'+d.id} data-start={d.start} data-end={d.end}>
+          <time datetime={d.start}>{d.start.replaceAll('-','.')}{d.start!==d.end?' ~ '+format(d.end):''}</time>
+          <strong>{d.title}</strong><small>{d.tags.join(' · ')}</small>
+        </div>)}
+      </div>
+    </div>
+    <aside class="highlight">
+      <h3>2026년 중요 일정</h3>
+      {featured.map(d=>d&&<a href={'#date-'+d.id}>
+        <strong>{format(d.start)}{d.end!==d.start?' ~ '+format(d.end):''}</strong>
+        <span>{d.title.replace('2026 정보통신대학 ','')}</span>
+      </a>)}
+    </aside>
+  </div>
+</section>
+<script>
+  const calendar = document.querySelector<HTMLElement>('#calendar');
+  if (calendar) {
+    const controls = calendar.querySelector<HTMLElement>('.month-controls')!;
+    const select = controls.querySelector('select')!;
+    const [prev,next] = controls.querySelectorAll('button');
+    const grid = calendar.querySelector<HTMLElement>('#month-grid')!;
+    const entries = [...calendar.querySelectorAll<HTMLElement>('.entry')];
+    const buttons = calendar.querySelectorAll<HTMLButtonElement>('[data-view]');
+    const includesDay = (el: HTMLElement, day: string) => el.dataset.start! <= day && el.dataset.end! >= day;
+    function render(showAll = false) {
+      for (const button of buttons) button.setAttribute('aria-pressed',String((button.dataset.view==='all')===showAll));
+      controls.hidden = grid.hidden = showAll;
+      prev.disabled = select.selectedIndex <= 0;
+      next.disabled = select.selectedIndex === select.length-1;
+      const month = select.value;
+      for (const el of entries) {
+        el.hidden = !showAll && (el.dataset.start!.slice(0,7)>month || el.dataset.end!.slice(0,7)<month);
+      }
+      if(showAll) return;
+      const [year,m] = month.split('-').map(Number);
+      grid.replaceChildren();
+      for (const day of '월화수목금토일') {
+        const label = document.createElement('span');
+        label.textContent=day;
+        grid.append(label);
+      }
+      const offset = (new Date(year,m-1,1).getDay()+6)%7;
+      for(let i=1;i<=new Date(year,m,0).getDate();i++){
+        const key=month+'-'+String(i).padStart(2,'0');
+        const events=entries.filter(entry=>includesDay(entry,key));
+        const cell=document.createElement(events.length?'a':'span');
+        if(i===1) cell.style.gridColumnStart=String(offset+1);
+        cell.textContent=String(i);
+        if(cell instanceof HTMLAnchorElement){
+          cell.href='#'+events[0].id;
+          cell.title=events.map(e=>e.querySelector('strong')!.textContent).join(', ');
+          cell.setAttribute('aria-label',key+' '+cell.title);
+        }
+        grid.append(cell);
+      }
+    }
+    select.onchange=()=>render();
+    prev.onclick=()=>{select.selectedIndex--;render()};
+    next.onclick=()=>{select.selectedIndex++;render()};
+    buttons.forEach(btn=>btn.onclick=()=>render(btn.dataset.view==='all'));
+    function reveal() {
+      const target = entries.find(e=>'#'+e.id===location.hash);
+      if(target) {
+        if(target.hidden) {
+          select.value = target.dataset.start!.slice(0,7);
+          render();
+        }
+        target.scrollIntoView({block:'center'});
+      }
+    }
+    calendar.querySelectorAll('.highlight a').forEach(link=>link.addEventListener('click',()=>requestAnimationFrame(reveal)));
+    window.addEventListener('hashchange',reveal);
+    render();
+    reveal();
+  }
+</script>

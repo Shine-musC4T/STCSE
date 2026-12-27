@@ -1,0 +1,15 @@
+---
+import Site from '../../layouts/Site.astro';
+import Gallery from '../../components/Gallery.astro';
+import {groups} from '../../data/layout.mjs';
+import {page} from '../../data/guide';
+---
+<Site title="가이드북 전체 보기" active="guide">
+  <header class="page-intro">
+    <a class="back" href={page()}>← 가이드북 홈</a>
+    <h1>가이드북 전체 보기</h1>
+  </header>
+  <div class="home-grid">
+    {Object.keys(groups).map(group => <div class="widget half"><Gallery group={group as keyof typeof groups}/></div>)}
+  </div>
+</Site>
