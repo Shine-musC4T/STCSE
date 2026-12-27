@@ -107,7 +107,6 @@ const format = (value:string) => value.slice(5).replace('-','.');
         target.scrollIntoView({block:'center'});
       }
     }
-    calendar.querySelectorAll('.highlight a').forEach(link=>link.addEventListener('click',()=>requestAnimationFrame(reveal)));
     window.addEventListener('hashchange',reveal);
     render();
     reveal();
