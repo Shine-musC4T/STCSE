@@ -43,9 +43,9 @@ button, select, summary { cursor: pointer; }
 .shell { width: min(1248px, 100% - 2 * var(--gutter)); margin-inline: auto; }
 .skip { position: absolute; inset: 8px auto auto 8px; transform: translateY(-180%); background: white; padding: 12px; z-index: 5; }
 .skip:focus { transform: none; }
-.footer-inner, .account { display:flex; align-items:center; }
+.account { display:flex; align-items:center; }
 .slash { display:block; width:116px; height:auto; flex:none; }
-.back:hover,.footer-inner a:hover { color: var(--accent); }
+.back:hover { color: var(--accent); }
 .loupe { display: block; width: 19px; height: 19px; border: 2px solid currentColor; border-radius: 50%; position: relative; margin: 0 3px 3px 0; flex-shrink: 0; }
 .loupe::after { content: ''; position: absolute; right: -7px; bottom: -4px; width: 9px; height: 2px; background: currentColor; transform: rotate(45deg); }
 body:has(dialog[open]) { overflow: hidden; }
@@ -109,12 +109,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .page-intro + .home-grid { margin-top: 0; }
 .back { color: var(--subtle); font-weight: 570; font-size: .98rem; }
 .site-footer { background: var(--ink); }
-.site-footer .footer-inner { color:#d6ddf5; }
+.footer-inner { padding-block:28px; font-size:.93rem; color:#d6ddf5; }
 .signature { display:flex; align-items:center; gap:24px; }
 .signature .slash { width:89px; color:white; }
-.site-footer a:hover { color: white; }
-.footer-inner { gap: 14px; justify-content: space-between; padding-block: 28px; font-size: .93rem; color: var(--subtle); }
-.footer-inner a { flex-shrink: 0; padding-block: 10px; }
 @container (max-width: 760px) {
   .schedule { display: grid; grid-template-columns: 1fr auto; padding: 22px; gap: 10px; }
   .schedule strong { margin-left: 0; }
@@ -142,7 +139,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .greeting h2,.directory h2,.gallery h2 { margin-bottom: 12px; }
   .greeting p { font-size: 1rem; line-height: 1.62; }
   .page-intro { padding: 28px 0; }
-  .footer-inner { align-items: start; flex-direction: column; gap: 2px; font-size: .84rem; padding-block: 20px; }
+  .footer-inner { font-size: .84rem; padding-block: 20px; }
   .signature { flex-direction:column; align-items:start; gap:12px; }
   .results a { flex-direction: column; padding: 12px 16px; }
   #search form { gap: 11px; padding: 7px 14px; }
