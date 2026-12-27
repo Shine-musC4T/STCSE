@@ -37,4 +37,6 @@
 
 저장소에 쓰기 권한이 있는 관리자는 GitHub에서 임시 토큰을 발급받아 관리 페이지에 로그인해요. 여기서 홈 화면에 어떤 항목을 보여 줄지 정하고, 순서와 너비도 바꿀 수 있어요.
 
+> 기존 가이드북 링크 : https://abstracted-evergreen-6be.notion.site/2fe67606b7738119ae34ec6d9de20e6a?pvs=143
+
 [운영진을 위한 설정 방법과 자료 출처](docs/operations.md)
