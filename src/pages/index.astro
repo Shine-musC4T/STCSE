@@ -9,7 +9,9 @@ import {photoUrl} from '../data/photo';
 import layout from '../data/layout.json';
 import {groups,validateLayout} from '../data/layout.mjs';
 
-const widgets = validateLayout(layout).filter(widget => widget.visible);
+const widgets = validateLayout(layout).filter(widget =>
+  widget.visible && (widget.id !== 'history' || guide.credit)
+);
 const introRow = ['welcome', 'school', 'council'].every((id, i) =>
   widgets[i]?.id === id && widgets[i].width === 'third'
 );
@@ -56,12 +58,9 @@ const {registration} = guide;
         {(id === 'school' || id === 'council') && <LinkCard group={id} />}
         {id === 'calendar' && <Calendar />}
         {Object.hasOwn(groups,id) && <Gallery group={id as keyof typeof groups} />}
-        {id === 'history' && <section class="history">
-          <h2>가이드북 버전</h2>
-          <ul><li>1.0 출시</li>
-            <li><details><summary>1.1 업데이트 (02/28)</summary>PLUM 동아리 지원 링크 추가</details></li>
-            <li>2.0 출시 (03/03)</li></ul>
-        </section>}
+        {id === 'history' && <p class="guide-credit">{
+          guide.credit.split(/(\S+_)(?=\s)/).map((part, i) => i % 2 ? <span>{part}</span> : part)
+        }</p>}
       </div>
     ))}
   </div>

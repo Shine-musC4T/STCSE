@@ -91,7 +91,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .intro-row .school { position: relative; right: var(--school-offset); }
   .intro-row .greeting { padding-right: max(0px, var(--school-offset) + 1.5rem - var(--gap)); }
 }
-.link-list, .tiles, .history ul, .admin-list { list-style: none; padding: 0; }
+.link-list, .tiles, .admin-list { list-style: none; padding: 0; }
 .link-list a, .pending, .tile { min-height: 46px; font-size: 1rem; font-weight: 555; padding-block: 10px; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
 .link-list li, .tiles li { border-bottom: 1px solid var(--line); }
 .link-list .arrow, .tile .arrow { color: var(--subtle); font-size: .9rem; }
@@ -105,9 +105,11 @@ body:has(dialog[open]) { overflow: hidden; }
 .schedule:hover h2 { text-decoration: underline; }
 .tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: var(--gap); }
 .tile { min-height: 55px; height: 100%; }
-.history { border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: 14px 32px; flex-wrap: wrap; padding-top: 21px; }
-.history h2 { font-size: 1rem; }
-.history ul { display: flex; gap: 10px 24px; flex-wrap: wrap; color: var(--subtle); font-size: .94rem; }
+.guide-credit {
+  border-top: 1px solid var(--line); padding-top: 21px;
+  color: var(--subtle); font-size: .94rem; white-space: pre-line; text-wrap: balance;
+}
+.guide-credit span { display: inline-block; max-width: 100%; }
 .page-intro { padding: 48px 0 36px; }
 .page-intro h1 { margin-block: 15px 0; }
 .page-intro p { margin-top: 14px; color: var(--subtle); }

@@ -21,7 +21,7 @@ export const widgets = {
   registration: '수강신청 안내',
   calendar: '일정 한 눈에 보기',
   ...groups,
-  history: '가이드북 버전',
+  history: '가이드북 하단 문구',
 };
 
 export function validateLayout(value) {

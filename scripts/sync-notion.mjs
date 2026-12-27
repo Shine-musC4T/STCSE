@@ -93,10 +93,25 @@ function linkGroup(callout, defaults) {
   const title = tidyTitle(text(all.find(heading) ?? callout)) || defaults.title;
   const directLinks = all.flatMap(links);
   if (!directLinks.length) {
+    // Notion exposes button IDs but not their actions. Keep only buttons still in the callout.
+    if (defaults.links.every(link => link.buttonId)) {
+      const byId = new Map(defaults.links.map(link => [link.buttonId, link]));
+      const present = all.map(block => byId.get(compact(block.id))).filter(Boolean);
+      return {title, links: present};
+    }
     console.log(`${defaults.title}: 노션 버튼 대신 초기 링크를 사용해요. 동기화하려면 텍스트 링크로 바꿔 주세요.`);
     return {title, links: defaults.links};
   }
   return {title, links: [...new Map(directLinks.map(item => [item.url, item])).values()]};
+}
+
+function homeCredit(top) {
+  const lastColumns = top.findLastIndex(block => block.type === 'column_list');
+  const divider = top.findLastIndex(block => block.type === 'divider');
+  if (divider <= lastColumns) return '';
+  // Only the credit paragraph belongs to the public footer.
+  const first = top.slice(divider + 1).find(block => block.type !== 'paragraph' || text(block));
+  return first?.type === 'paragraph' ? text(first) : '';
 }
 
 const compact = id => id.replaceAll('-', '');
@@ -264,6 +279,7 @@ async function sync() {
   const archive = await readArchive();
   const output = {
     welcome: {title:pageTitle(homePage)||fallback.welcome.title,body},
+    credit: homeCredit(top),
     registration: {...fallback.registration},
     school:linkGroup(school,fallback.school),
     council:linkGroup(council,fallback.council),
