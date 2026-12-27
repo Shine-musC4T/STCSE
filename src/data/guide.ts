@@ -16,18 +16,38 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const page = (path = '') => `${base}/${path}`;
 export const articleUrl = (slug: string) => page(slug === 'registration' ? 'registration/' : 'guide/' + slug + '/');
 
+const site = new URL(import.meta.env.SITE || 'http://localhost');
+
+// Resolve the target at build time for both Astro links and synced Notion HTML.
+export function linkProps(href: string): Record<string, string> {
+  if (!URL.canParse(href, site)) return {href};
+  const url = new URL(href, site);
+  if ((url.protocol === 'https:' || url.protocol === 'http:') && url.origin !== site.origin) {
+    return {href, target: '_blank', rel: 'noopener noreferrer'};
+  }
+  return {href};
+}
+
 export function renderArticle(article: Article) {
   const source = article.html.replaceAll('SYNCED/',page('synced/')).replaceAll('MEDIA/',page('guide/')).replaceAll('HOME#',page('#'));
   const headings: {text:string; id:string}[] = [];
   const html = sanitize(source, {
     allowedTags: [...sanitize.defaults.allowedTags,'img','details','summary','s','u'],
     allowedAttributes: {
-      '*': ['data-color'], div: ['class'], a: ['href'], img: ['src','alt','loading'], details: ['open'],
+      '*': ['data-color'], div: ['class'], a: ['href','target','rel'], img: ['src','alt','loading'], details: ['open'],
     },
     allowedClasses: {div: ['column','columns','callout']},
     allowedSchemes: ['https','http','mailto','tel'],
     allowProtocolRelative: false,
-    transformTags: {img: sanitize.simpleTransform('img', {loading:'lazy'})},
+    transformTags: {
+      img: sanitize.simpleTransform('img', {loading:'lazy'}),
+      a(tagName, attrs) {
+        delete attrs.target;
+        delete attrs.rel;
+        if (attrs.href) Object.assign(attrs, linkProps(attrs.href));
+        return {tagName, attribs: attrs};
+      },
+    },
   }).replace(/<h([123])(.*?)>([\s\S]*?)<\/h\1>/g, (_,level,attrs,body) => {
     // Only simplify decorative emoji in heading text. Preserve numbered steps and source markup.
     body = body.replace(/(^|>)([^<]+)/gu, (_: string, prefix: string, text: string) =>

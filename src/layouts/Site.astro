@@ -20,7 +20,6 @@ const navigation = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="서울과학기술대학교 컴퓨터공학과 신입생을 위한 수강신청 안내와 학교생활 링크" />
     <meta name="theme-color" content="#4159F6" />
-    {active === 'home' && <base target="_blank" />}
     <link rel="icon" type="image/svg+xml" href={page('slash.svg')} />
     {active === 'admin' && <meta name="robots" content="noindex" />}
     {active === 'admin' && import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'" />}

@@ -1,6 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
-import {renderArticle, items, page, articleUrl, guide, registrationUrl, academicCalendar, academicNotices} from '../data/guide';
+import {renderArticle, items, page, articleUrl, guide, linkProps, registrationUrl, academicCalendar, academicNotices} from '../data/guide';
 import type {Article} from '../data/guide';
 import {groups} from '../data/layout.mjs';
 
@@ -17,13 +17,13 @@ const related = items.filter(item=>item.group === article.group && item.slug !==
     <h1>{article.title}</h1>
     <p class="edition">2026 가이드북 수록 자료</p>
     {registration && <div class="actions">
-      <a class="button primary" href={registrationUrl}>수강신청 시스템<span class="arrow external" aria-hidden="true"></span></a>
-      <a class="button quiet" href={academicNotices}>최신 학사공지<span class="arrow external" aria-hidden="true"></span></a>
+      <a class="button primary" {...linkProps(registrationUrl)}>수강신청 시스템<span class="arrow external" aria-hidden="true"></span></a>
+      <a class="button quiet" {...linkProps(academicNotices)}>최신 학사공지<span class="arrow external" aria-hidden="true"></span></a>
     </div>}
   </header>
   <div class:list={['guide-grid', {reading: !registration && headings.length <= 1}]}>
     <aside class="guide-aside">
-      {registration && <div class="guide-date"><span>{guide.registration.scheduleNote}</span><strong>{guide.registration.schedule}</strong><a href={academicCalendar}>대학 학사일정 ↗</a></div>}
+      {registration && <div class="guide-date"><span>{guide.registration.scheduleNote}</span><strong>{guide.registration.schedule}</strong><a {...linkProps(academicCalendar)}>대학 학사일정 ↗</a></div>}
       {headings.length > 1 && <details class="outline" open>
         <summary>이 글의 목차 <small>{headings.length}개 항목</small></summary>
         <nav aria-label="이 글의 목차">{headings.map(({id,text}) => <a href={'#'+id}>{text}</a>)}</nav>

@@ -1,5 +1,5 @@
 ---
-import {articleUrl, items, guide} from '../data/guide';
+import {articleUrl, items, guide, linkProps} from '../data/guide';
 import {groups} from '../data/layout.mjs';
 const entries = [
   ...items.map(({title, slug, group}) => ({
@@ -21,7 +21,7 @@ const entries = [
   </form>
   <div class="results">
     <p role="status" hidden>일치하는 제목이 없어요. 더 짧은 단어로 검색해 보세요.</p>
-    {entries.map(entry => <a href={entry.href}>
+    {entries.map(entry => <a {...linkProps(entry.href)}>
       <span>{entry.title}</span><small>{entry.category}</small>
     </a>)}
   </div>

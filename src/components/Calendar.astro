@@ -107,6 +107,12 @@ const format = (value:string) => value.slice(5).replace('-','.');
         target.scrollIntoView({block:'center'});
       }
     }
+    // Clicking the same date after changing months doesn't trigger hashchange.
+    calendar.querySelectorAll<HTMLAnchorElement>('.highlight a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (link.hash === location.hash) requestAnimationFrame(reveal);
+      });
+    });
     window.addEventListener('hashchange',reveal);
     render();
     reveal();
