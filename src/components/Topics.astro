@@ -1,11 +1,12 @@
 ---
 import {page} from '../data/guide';
+import {sectionNames} from '../data/layout.mjs';
 const {home=false,calendar=false} = Astro.props;
 const sections = [
-  {id:'events', title:'학생회 행사', icon:'M7 14 4 21l4-1.6m2.5-1L17 16l-9-9-2 5 M11 5l1-3 M16 8l5-5 M18 12l4-1 M7 11l5 5 M17 2v1 M22 6v1'},
-  {id:'life', title:'대학 생활', icon:'M2 9l10-5 10 5-10 5L2 9z M6 11v6q6 5 12 0v-6 M22 9v7'},
-  {id:'tips', title:'꿀팁 게시판', icon:'M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8z M10 21h4 M12 17v-6m-2-2 2 2 2-2'},
-  {id:'clubs', title:'과동아리', icon:'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0z M1 20c0-7 14-7 14 0 M16 5a3.5 3.5 0 0 1 0 7 M18 15q5 .8 5 5'}
+  {id:'events', title:sectionNames.events, icon:'M7 14 4 21l4-1.6m2.5-1L17 16l-9-9-2 5 M11 5l1-3 M16 8l5-5 M18 12l4-1 M7 11l5 5 M17 2v1 M22 6v1'},
+  {id:'life', title:sectionNames.life, icon:'M2 9l10-5 10 5-10 5L2 9z M6 11v6q6 5 12 0v-6 M22 9v7'},
+  {id:'tips', title:sectionNames.tips, icon:'M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8z M10 21h4 M12 17v-6m-2-2 2 2 2-2'},
+  {id:'clubs', title:sectionNames.clubs, icon:'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0z M1 20c0-7 14-7 14 0 M16 5a3.5 3.5 0 0 1 0 7 M18 15q5 .8 5 5'}
 ];
 if (calendar) sections.unshift({id:'calendar', title:'학사 일정', icon:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4m10-4v4M3 10h18 M8 15h2'});
 ---

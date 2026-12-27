@@ -1,5 +1,12 @@
 import defaults from './layout.json';
 
+export const sectionNames = {
+  events: '학생회 행사',
+  life: '대학 생활',
+  tips: '꿀팁 게시판',
+  clubs: '과동아리',
+};
+
 export const groups = {
   events: '즐거운 학생회 주관 행사',
   life: '슬기로운 서울과기대 생활',
